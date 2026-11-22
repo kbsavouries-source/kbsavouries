@@ -1,8 +1,9 @@
 /* ==========================================================================
    KB SAVOURIES — EXPERIENCE LAYER
-   Custom cursor · velocity marquee · scroll-lit manifesto ·
-   hero shrink · giant section numerals · footer wordmark · magnetic buttons
-   Needs: GSAP + ScrollTrigger + Lenis (already loaded by index.html)
+   Auto keyword marquee · kinetic Our Promise ·
+   hero shrink · footer wordmark
+   Marquee + kinetic type are ported from the reference page and run
+   without GSAP; the rest needs GSAP + ScrollTrigger + Lenis (loaded by index.html)
    ========================================================================== */
 (function () {
   'use strict';
@@ -11,109 +12,171 @@
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-  /* ---------- 1. CUSTOM CURSOR ---------- */
-  function initCursor() {
-    if (!finePointer || !hasGSAP) return;
-
-    const dot = document.createElement('div');
-    const ring = document.createElement('div');
-    dot.className = 'kb-cursor-dot';
-    ring.className = 'kb-cursor-ring';
-    ring.innerHTML = '<span class="kb-cursor-label"></span>';
-    document.body.append(ring, dot);
-    const label = ring.querySelector('.kb-cursor-label');
-
-    gsap.set([dot, ring], { xPercent: -50, yPercent: -50, opacity: 0 });
-    const dx = gsap.quickTo(dot, 'x', { duration: 0.12, ease: 'power3' });
-    const dy = gsap.quickTo(dot, 'y', { duration: 0.12, ease: 'power3' });
-    const rx = gsap.quickTo(ring, 'x', { duration: 0.5, ease: 'power3' });
-    const ry = gsap.quickTo(ring, 'y', { duration: 0.5, ease: 'power3' });
-
-    let shown = false;
-    window.addEventListener('pointermove', (e) => {
-      if (!shown) {
-        shown = true;
-        gsap.set([dot, ring], { x: e.clientX, y: e.clientY });
-        gsap.to([dot, ring], { opacity: 1, duration: 0.3 });
-        document.documentElement.classList.add('has-cursor');
-      }
-      dx(e.clientX); dy(e.clientY); rx(e.clientX); ry(e.clientY);
-    }, { passive: true });
-    document.addEventListener('pointerleave', () => gsap.to([dot, ring], { opacity: 0, duration: 0.2 }));
-    document.addEventListener('pointerenter', () => shown && gsap.to([dot, ring], { opacity: 1, duration: 0.2 }));
-
-    function pick(el) {
-      if (!el || !el.closest) return null;
-      if (el.closest('a, button, .btn, .carousel-btn, .tt-arrow')) return { c: 'is-link' };
-      const card = el.closest('.recipe-card');
-      if (card) return { c: 'is-label', l: card.classList.contains('expanded') ? 'Close' : 'Open' };
-      if (el.closest('.recipe-grid, .tt-track')) return { c: 'is-label', l: 'Drag' };
-      if (el.closest('.poha-center-image-wrapper')) return { c: 'is-label', l: 'Crunch' };
-      return null;
-    }
-    function apply(el) {
-      const p = pick(el);
-      ring.classList.toggle('is-link', !!p && p.c === 'is-link');
-      ring.classList.toggle('is-label', !!p && p.c === 'is-label');
-      dot.classList.toggle('is-hidden', !!p);
-      label.textContent = p && p.l ? p.l : '';
-    }
-    document.addEventListener('pointerover', (e) => apply(e.target));
-    document.addEventListener('click', (e) => setTimeout(() => apply(e.target), 0));
-    window.addEventListener('pointerdown', () => ring.classList.add('is-down'));
-    window.addEventListener('pointerup', () => ring.classList.remove('is-down'));
-  }
-
-  /* ---------- 3. VELOCITY MARQUEE ---------- */
+  /* ---------- 3. AUTO KEYWORD MARQUEE (ported from reference) ----------
+     Infinite band: JS drives the position with a steady drift plus a
+     scroll-velocity boost — idle → slow drift, flick → it whips along.
+     Two identical groups in the HTML make the loop seamless; the CSS
+     keyframe covers the no-JS case. */
   function initMarquee() {
-    const wrap = document.querySelector('.kb-marquee');
-    const track = wrap && wrap.querySelector('.marquee-track');
+    const root = document.querySelector('.kb-marquee');
+    const track = root && root.querySelector('.marquee-track');
     if (!track) return;
 
-    let pos = 0, dir = -1, visible = true;
-    new IntersectionObserver((en) => (visible = en[0].isIntersecting), { rootMargin: '200px' }).observe(wrap);
-    const skewTo = gsap.quickTo(track, 'skewX', { duration: 0.5, ease: 'power3' });
+    const groups = track.querySelectorAll('.marquee-group');
+    if (!groups.length) return;
+    const group = groups[0];
 
-    gsap.ticker.add(() => {
-      if (!visible) return;
-      const v = (typeof lenisInstance !== 'undefined' && lenisInstance) ? lenisInstance.velocity : 0;
-      if (Math.abs(v) > 0.05) dir = v > 0 ? -1 : 1;           // scroll direction flips the marquee
-      pos += dir * (0.045 + Math.min(Math.abs(v), 40) * 0.012); // scroll speed accelerates it
-      pos = gsap.utils.wrap(-50, 0, pos);
-      gsap.set(track, { xPercent: pos });
-      skewTo(gsap.utils.clamp(-9, 9, -v * 0.45));
-    });
+    // One group only → duplicate it so translate(-50%) loops seamlessly.
+    if (groups.length === 1) {
+      const clone = group.cloneNode(true);
+      clone.setAttribute('aria-hidden', 'true');
+      track.appendChild(clone);
+    }
+
+    if (reduce) return; // static band; CSS animation is killed by reduced-motion
+
+    root.classList.add('is-manual');
+    track.style.animation = 'none';
+
+    let x = 0;
+    let boost = 0;
+    let lastScroll = window.scrollY;
+    let frame = 0;
+    let period = 0;
+
+    function measure() {
+      // Width of one group (border-box already includes the trailing gap)
+      // = one seamless period. Cached so we don't thrash layout each frame.
+      period = group.getBoundingClientRect().width;
+    }
+
+    function tick() {
+      const direction = boost < 0 ? -1 : 1;
+      const speed = (0.55 + Math.abs(boost)) * direction; // px per frame
+
+      x -= speed;
+      if (period > 0) {
+        if (x <= -period) x += period;
+        if (x > 0) x -= period;
+      }
+      track.style.transform = `translate3d(${x.toFixed(2)}px, 0, 0)`;
+      boost *= 0.94; // decay back to the base drift
+      if (Math.abs(boost) < 0.01) boost = 0;
+      frame = window.requestAnimationFrame(tick);
+    }
+
+    // Only run while the band is near the viewport.
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting && !frame) {
+          frame = window.requestAnimationFrame(tick);
+        } else if (!entry.isIntersecting && frame) {
+          window.cancelAnimationFrame(frame);
+          frame = 0;
+        }
+      });
+    }, { rootMargin: '120px' });
+    observer.observe(root);
+
+    measure();
+    // Fonts land after first paint and change the measured width.
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(measure).catch(() => {});
+    }
+    window.addEventListener('resize', measure, { passive: true });
+
+    window.addEventListener('scroll', () => {
+      const delta = window.scrollY - lastScroll;
+      lastScroll = window.scrollY;
+      // Cap so a flick doesn't turn the band into a strobe.
+      boost = Math.max(-14, Math.min(14, boost + delta * 0.16));
+    }, { passive: true });
   }
 
-  /* ---------- 4. SCROLL-LIT MANIFESTO ---------- */
-  function wrapWords(node) {
+  /* ---------- 4. KINETIC TYPOGRAPHY — OUR PROMISE (ported from reference) ----------
+     Splits the sentence into word wrappers (recursing through <em> so the
+     orange italic accents survive), then lights the words up one by one
+     as the block travels through the viewport. */
+  function splitWords(node, words) {
     [...node.childNodes].forEach((n) => {
       if (n.nodeType === 3) {
         const frag = document.createDocumentFragment();
         n.textContent.split(/(\s+)/).forEach((part) => {
           if (!part) return;
           if (/^\s+$/.test(part)) return frag.appendChild(document.createTextNode(part));
-          const sp = document.createElement('span');
-          sp.className = 'mw';
-          sp.textContent = part;
-          frag.appendChild(sp);
+          const wrap = document.createElement('span');
+          wrap.className = 'split-word';
+          const inner = document.createElement('span');
+          inner.textContent = part;
+          wrap.appendChild(inner);
+          frag.appendChild(wrap);
+          words.push(wrap);
         });
         n.replaceWith(frag);
-      } else if (n.nodeType === 1) wrapWords(n);
+      } else if (n.nodeType === 1) {
+        splitWords(n, words);
+      }
     });
+    return words;
   }
+
+  /* The dim/lit rules normally live in style.css; inject them here as a
+     fallback so the effect works even when only this file is updated. */
+  function ensureKineticCSS() {
+    if (document.getElementById('kb-kinetic-css')) return;
+    const style = document.createElement('style');
+    style.id = 'kb-kinetic-css';
+    style.textContent = [
+      '.manifesto-text .split-word{display:inline-block;white-space:pre}',
+      '.manifesto-text .split-word>span{display:inline-block;will-change:opacity}',
+      '.manifesto-text.is-split .split-word>span{opacity:.22;transition:opacity 240ms linear}',
+      '.manifesto-text.is-split .split-word.is-lit>span{opacity:1}',
+      '@media (prefers-reduced-motion:reduce){.manifesto-text .split-word>span{opacity:1!important;transition:none!important}}',
+    ].join('');
+    document.head.appendChild(style);
+  }
+
   function initManifesto() {
     const p = document.getElementById('manifesto');
-    if (!p) return;
-    wrapWords(p);
-    gsap.fromTo(p.querySelectorAll('.mw'), { opacity: 0.12 }, {
-      opacity: 1, ease: 'none', stagger: 0.12,
-      scrollTrigger: { trigger: p, start: 'top 82%', end: 'bottom 48%', scrub: true },
-    });
-    gsap.from('.manifesto-eyebrow', {
-      y: 20, opacity: 0, duration: 1, ease: 'power4.out',
-      scrollTrigger: { trigger: '.manifesto-eyebrow', start: 'top 90%' },
-    });
+    if (!p || reduce) return; // leave the sentence whole and fully lit
+
+    ensureKineticCSS();
+    const words = splitWords(p, []);
+    if (!words.length) return;
+    p.classList.add('is-split'); // arms the dim state in CSS
+
+    let frame = 0;
+    function update() {
+      frame = 0;
+      const rect = p.getBoundingClientRect();
+      const viewport = window.innerHeight;
+
+      // 0 when the block's top hits 82% of the viewport,
+      // 1 when its bottom clears 30% — a comfortable reading window.
+      const start = viewport * 0.82;
+      const end = viewport * 0.30;
+      const total = rect.height + (start - end);
+      const travelled = start - rect.top;
+      const progress = Math.max(0, Math.min(1, travelled / total));
+
+      const lit = Math.round(progress * words.length);
+      words.forEach((word, i) => word.classList.toggle('is-lit', i < lit));
+    }
+    function onScroll() {
+      if (frame) return;
+      frame = window.requestAnimationFrame(update);
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    update();
+
+    // Eyebrow rise-in still uses GSAP when it's available.
+    if (hasGSAP) {
+      gsap.from('.manifesto-eyebrow', {
+        y: 20, opacity: 0, duration: 1, ease: 'power4.out',
+        scrollTrigger: { trigger: '.manifesto-eyebrow', start: 'top 90%' },
+      });
+    }
   }
 
   /* ---------- 5. HERO SHRINKS INTO A CARD AS YOU SCROLL ---------- */
@@ -127,21 +190,6 @@
           clipPath: 'inset(0% 5% 0% 5% round 0px 0px 44px 44px)', ease: 'none',
           scrollTrigger: { trigger: '#video-story', start: 'top 90px', end: 'bottom 35%', scrub: true },
         });
-    });
-  }
-
-  /* ---------- 6. GIANT OUTLINED SECTION NUMERALS ---------- */
-  function initSectionNumerals() {
-    document.querySelectorAll('.recipes-section').forEach((sec, i) => {
-      const n = document.createElement('span');
-      n.className = 'sec-index';
-      n.setAttribute('aria-hidden', 'true');
-      n.textContent = String(i + 1).padStart(2, '0');
-      sec.prepend(n);
-      gsap.fromTo(n, { yPercent: -14 }, {
-        yPercent: 26, ease: 'none',
-        scrollTrigger: { trigger: sec, start: 'top bottom', end: 'bottom top', scrub: true },
-      });
     });
   }
 
@@ -166,32 +214,14 @@
     });
   }
 
-  /* ---------- 8. MAGNETIC BUTTONS ---------- */
-  function initMagnetic() {
-    if (!finePointer) return;
-    document.querySelectorAll('.kbh-btn-gold, .navbar .btn-order').forEach((el) => {
-      el.classList.add('is-magnetic');
-      const xTo = gsap.quickTo(el, 'x', { duration: 0.7, ease: 'elastic.out(1, 0.45)' });
-      const yTo = gsap.quickTo(el, 'y', { duration: 0.7, ease: 'elastic.out(1, 0.45)' });
-      el.addEventListener('pointermove', (e) => {
-        const r = el.getBoundingClientRect();
-        xTo((e.clientX - (r.left + r.width / 2)) * 0.32);
-        yTo((e.clientY - (r.top + r.height / 2)) * 0.4);
-      });
-      el.addEventListener('pointerleave', () => { xTo(0); yTo(0); });
-    });
-  }
-
   document.addEventListener('DOMContentLoaded', () => {
-    // app.js has already run its own DOMContentLoaded handler (Lenis + base GSAP exist)
-    if (!hasGSAP || reduce) return;
-    initCursor();
+    // Fetched features — dependency-free, so they run even without GSAP.
     initMarquee();
     initManifesto();
+    // The rest of the experience layer needs GSAP + Lenis.
+    if (!hasGSAP || reduce) return;
     initHeroShrink();
-    initSectionNumerals();
     initFooterWordmark();
-    initMagnetic();
     window.addEventListener('load', () => ScrollTrigger.refresh());
   });
 })();

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'kb-savouries-v103';
+const CACHE_NAME = 'kb-savouries-v105';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',

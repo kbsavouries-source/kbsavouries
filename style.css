@@ -1324,27 +1324,6 @@ html::after {
   60% { transform: translate(-25px,-20px); } 80% { transform: translate(35px,30px); } 100% { transform: translate(0,0); }
 }
 
-/* ---- Custom cursor ---- */
-.kb-cursor-dot, .kb-cursor-ring { position: fixed; top: 0; left: 0; z-index: 100002; pointer-events: none; }
-.kb-cursor-dot { width: 8px; height: 8px; border-radius: 50%; background: #EA580C; transition: transform .25s var(--ease-premium), opacity .25s; }
-.kb-cursor-dot.is-hidden { transform: translate(-50%, -50%) scale(0) !important; }
-.kb-cursor-ring {
-  width: 38px; height: 38px; border-radius: 50%; border: 1.5px solid rgba(234, 88, 12, .75);
-  display: grid; place-items: center;
-  transition: width .4s var(--ease-premium), height .4s var(--ease-premium), background .3s ease, border-color .3s ease;
-}
-.kb-cursor-label { font-size: .72rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #fff; opacity: 0; transition: opacity .25s ease; white-space: nowrap; }
-.kb-cursor-ring.is-link { width: 64px; height: 64px; background: rgba(234, 88, 12, .14); border-color: rgba(234, 88, 12, .9); }
-.kb-cursor-ring.is-label { width: 92px; height: 92px; background: #EA580C; border-color: #EA580C; }
-.kb-cursor-ring.is-label .kb-cursor-label { opacity: 1; }
-.kb-cursor-ring.is-down { width: 30px; height: 30px; }
-html.has-cursor, html.has-cursor * { cursor: none !important; }
-html.has-cursor iframe { cursor: auto !important; }
-
-/* ---- Magnetic buttons (GSAP owns transform, CSS keeps the glow) ---- */
-.kbh .kbh-btn.is-magnetic, .navbar .btn.is-magnetic { transition: box-shadow .3s ease, background .3s ease; }
-.kbh .kbh-btn.is-magnetic:hover, .navbar .btn.is-magnetic:hover { transform: none; }
-
 /* ---- Velocity marquee ---- */
 .kb-marquee {
   position: relative; z-index: 3; overflow: hidden; background: #2A1608; color: #FFF7ED;
@@ -1358,6 +1337,21 @@ html.has-cursor iframe { cursor: auto !important; }
 }
 .marquee-group span.o { color: transparent; -webkit-text-stroke: 1.5px rgba(255, 247, 237, .85); font-style: normal; }
 .marquee-group i { font-style: normal; color: #F59E0B; font-size: clamp(1.4rem, 3vw, 2.4rem); }
+
+/* Auto-scroll band (ported from reference): JS drives the position once it
+   boots; the keyframe is the no-JS fallback. The viewport mask lets the
+   words dissolve at both ends instead of being guillotined. */
+.marquee-viewport {
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+}
+@keyframes kb-marquee-scroll {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(-50%, 0, 0); }
+}
+.marquee-track { animation: kb-marquee-scroll 90s linear infinite; }
+.kb-marquee.is-manual .marquee-track { animation: none; }
 
 /* ---- Manifesto (words light up as you scroll) ---- */
 .kb-manifesto { padding: clamp(5rem, 11vw, 10rem) 0; }
@@ -1373,38 +1367,47 @@ html.has-cursor iframe { cursor: auto !important; }
 }
 .manifesto-text em { font-style: italic; color: var(--accent-orange); }
 
-/* ---- Giant outlined numerals behind each product ---- */
+/* Kinetic typography — the sentence starts dim and each word fills in as
+   the block travels through the viewport (ported from reference). Armed
+   only when JS has split the words (.is-split), so without JS the
+   sentence stays fully legible. */
+.manifesto-text .split-word { display: inline-block; white-space: pre; }
+.manifesto-text .split-word > span { display: inline-block; will-change: opacity; }
+.manifesto-text.is-split .split-word > span { opacity: .22; transition: opacity 240ms linear; }
+.manifesto-text.is-split .split-word.is-lit > span { opacity: 1; }
+
 .recipes-section { overflow-x: clip; }
 .recipes-section > .container { position: relative; z-index: 1; }
-.sec-index {
-  position: absolute; top: 1.5rem; left: max(1rem, calc(50% - 590px)); z-index: 0; pointer-events: none;
-  font-family: 'Fraunces', Georgia, serif; font-weight: 700; font-style: italic; line-height: .8; letter-spacing: -.05em;
-  font-size: clamp(7rem, 24vw, 19rem);
-  color: transparent; -webkit-text-stroke: 1.5px rgba(234, 88, 12, .32);
-  will-change: transform;
-}
-.recipes-section:nth-of-type(even) .sec-index { left: auto; right: max(1rem, calc(50% - 590px)); }
 
 /* ---- Footer wordmark ---- */
 .footer { position: relative; overflow: hidden; }
 .footer-wordmark {
   display: flex; justify-content: center; width: 100%; white-space: nowrap; user-select: none;
   padding: 0 1rem 2.5rem; margin-top: -1.5rem;
-  font-family: 'Fraunces', Georgia, serif; font-weight: 700; font-style: italic; letter-spacing: -.03em; line-height: 1;
-  font-size: clamp(2.4rem, 11.5vw, 11rem);
+  font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-style: normal;
+  font-variation-settings: 'SOFT' 0, 'WONK' 0, 'opsz' 144;
+  text-transform: uppercase; letter-spacing: .06em; line-height: 1;
+  font-size: clamp(2rem, 9.2vw, 9rem);
 }
-.footer-wordmark .split-mask { padding-bottom: .2em; margin-bottom: -.2em; }
-.wm-letter { color: transparent; -webkit-text-stroke: 1.5px rgba(253, 186, 116, .55); transition: color .4s ease; }
-.wm-letter:hover { color: #EA580C; }
+/* Mask clips the rise-in animation only; side padding stops glyph edges being cut */
+.footer-wordmark .split-mask { padding: 0 .04em .22em; margin: 0 -.04em -.22em; }
+.wm-letter {
+  /* clean solid white, fading softly toward the base; no stroke, no italic */
+  background: linear-gradient(180deg, #FFFFFF 0%, rgba(255, 255, 255, .92) 55%, rgba(255, 255, 255, .55) 100%);
+  -webkit-background-clip: text; background-clip: text;
+  color: transparent; -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 0;
+}
 
 /* ---- Reduced motion ---- */
 @media (prefers-reduced-motion: reduce) {
   html::after { animation: none; }
-  .manifesto-text .mw { opacity: 1 !important; }
+  .manifesto-text .mw,
+  .manifesto-text .split-word > span { opacity: 1 !important; transition: none !important; }
+  .marquee-track { animation: none !important; transform: none !important; }
 }
 @media (max-width: 800px) {
   html::after { animation: none; opacity: .05; }
-  .sec-index { top: .5rem; }
 }
 
 
