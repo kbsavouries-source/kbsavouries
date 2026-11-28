@@ -3,171 +3,511 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>KB Savouries - Order Online</title>
-    <link rel="stylesheet" href="../css/order.css">
+    <title>KB Savouries — Order Fresh Online</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/order.css?v=2.0">
 </head>
 <body class="storefront-body">
 
     <!-- Storefront Customer Header -->
     <header class="customer-header">
         <div class="header-container">
-            <div class="brand">
+            <a href="../index.html" class="brand" aria-label="KB Savouries Home">
                 <img src="../Assets/logo.png" alt="KB Savouries Logo" class="brand-logo" onerror="this.style.display='none'">
-                <span class="brand-name">KB SAVOURIES</span>
-                <span class="vegan-badge">100% Veg</span>
-            </div>
+                <div class="brand-text-group">
+                    <span class="brand-name">KB SAVOURIES</span>
+                    <span class="vegan-badge">100% Veg</span>
+                </div>
+            </a>
+
             <div class="header-actions">
-                <a href="../index.html" class="btn-home">HOME</a>
+                <button type="button" id="orders-header-btn" class="header-pill-btn header-orders-btn" style="display: none;" onclick="openAccountDrawer('orders')">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/>
+                        <rect x="9" y="3" width="6" height="4" rx="1"/>
+                        <path d="M9 12h6M9 16h4"/>
+                    </svg>
+                    <span class="hide-xs">My Orders</span>
+                    <span id="header-orders-count" class="pill-count" style="display: none;">0</span>
+                </button>
+
+                <button type="button" id="auth-header-btn" class="header-pill-btn" onclick="handleHeaderAuthClick()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                        <circle cx="12" cy="7" r="4"/>
+                    </svg>
+                    <span id="auth-header-label">Sign In</span>
+                </button>
+
+                <button type="button" id="cart-header-btn" class="cart-header-btn" onclick="openCartDrawer()" aria-label="Open shopping cart">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="9" cy="21" r="1"/>
+                        <circle cx="20" cy="21" r="1"/>
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+                    </svg>
+                    <span class="cart-btn-text hide-xs">Cart</span>
+                    <span id="header-cart-count" class="cart-count-badge">0</span>
+                    <span id="header-cart-total" class="cart-total-chip">₹0</span>
+                </button>
+
+                <a href="../index.html" class="btn-home hide-sm">Home</a>
             </div>
         </div>
     </header>
-<!-- Storefront Main Content -->
+
+    <!-- Storefront Main Content -->
     <main class="customer-main-wrapper">
-        <div class="storefront-hero">
-            <h1>Authentic Traditional Savouries</h1>
-            <p>Handcrafted with premium ingredients, traditional spice blends, and unmatched crunchiness.</p>
-            <div class="mov-notice">Minimum online order value: <strong>₹200</strong> across any combined items</div>
-        </div>
+        <!-- Editorial Hero -->
+        <section class="storefront-hero">
+            <span class="hero-eyebrow">MADE-TO-ORDER • FRESH BATCHES</span>
+            <h1>Authentic Traditional <em>Savouries</em></h1>
+            <p class="hero-subtitle">Handcrafted with premium ingredients, traditional spice blends, and unmatched crunchiness.</p>
+            <div class="hero-trust-strip">
+                <span class="trust-chip">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>
+                    Min. Order <strong>₹200</strong>
+                </span>
+                <span class="trust-chip">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+                    Delivery <strong>₹50</strong> (3–5 working days)
+                </span>
+                <span class="trust-chip">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    Instant <strong>UPI</strong> Checkout
+                </span>
+            </div>
+        </section>
 
-        <!-- Storefront Product Search Bar (aligned with product grid) -->
-        <div class="storefront-search-bar">
+        <!-- Search & Filter Toolbar -->
+        <section class="catalog-toolbar" aria-label="Search and filter products">
             <div class="search-field">
-                <span class="search-icon">🔍</span>
-                <input type="text" id="storefront-search" class="form-control search-input"
-                       placeholder="Search products (e.g. Poha, Sunnundalu, Ladoo)..."
+                <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"/>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                </svg>
+                <input type="text" id="storefront-search" class="search-input"
+                       placeholder="Search Poha Crunch, Sunnundalu, Ladoo, Podi..."
                        autocomplete="off" oninput="filterStorefrontProducts()">
+                <button type="button" id="search-clear-btn" class="search-clear-btn" style="display: none;" onclick="clearStorefrontSearch()" aria-label="Clear search">✕</button>
             </div>
-        </div>
 
-        <!-- Product Cards Grid with Inline Selectors -->
-        <div class="product-grid" id="product-grid">
+            <div class="category-pills" role="tablist" aria-label="Product categories">
+                <button type="button" class="category-pill active" data-category="all" onclick="setProductCategory('all', this)">All Items</button>
+                <button type="button" class="category-pill" data-category="savouries" onclick="setProductCategory('savouries', this)">Savouries</button>
+                <button type="button" class="category-pill" data-category="sweets" onclick="setProductCategory('sweets', this)">Sweets &amp; Ladoos</button>
+                <button type="button" class="category-pill" data-category="podis" onclick="setProductCategory('podis', this)">Podis &amp; Chutneys</button>
+            </div>
+        </section>
+
+        <!-- Product Cards Grid -->
+        <section class="product-grid" id="product-grid" aria-label="Product catalog">
             <!-- Rendered dynamically from products-data.js -->
+        </section>
+
+        <div id="catalog-empty-state" class="empty-catalog-state" style="display: none;">
+            <p>No snacks matched your search. Try clearing the filter.</p>
+            <button type="button" class="btn-outline" onclick="clearStorefrontSearch(); setProductCategory('all');">Show All Products</button>
+        </div>
+    </main>
+
+    <!-- Floating Bottom Cart Bar (appears when items > 0) -->
+    <div id="floating-cart-bar" class="floating-cart-bar" style="display: none;">
+        <div class="floating-cart-inner">
+            <div class="floating-cart-info">
+                <div class="floating-cart-top">
+                    <strong id="floating-cart-summary">0 items • ₹0</strong>
+                    <span id="floating-mov-status" class="mov-status-pill">Add ₹200 more for min. order</span>
+                </div>
+                <div class="mov-progress-track">
+                    <div id="floating-mov-progress" class="mov-progress-fill" style="width: 0%;"></div>
+                </div>
+            </div>
+            <button type="button" class="btn-floating-checkout" onclick="openCartDrawer()">
+                <span>View Cart &amp; Checkout</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                    <polyline points="12 5 19 12 12 19"/>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <!-- Slide-Over Cart & 3-Step Checkout Drawer -->
+    <div id="cart-drawer-backdrop" class="drawer-backdrop" style="display: none;" onclick="closeCartDrawer()"></div>
+    <aside id="cart-drawer" class="side-drawer" aria-hidden="true" aria-label="Shopping Cart and Checkout">
+        <div class="drawer-header">
+            <div>
+                <h2 id="drawer-title">Your Order Cart</h2>
+                <p id="drawer-subtitle" class="drawer-subtitle">Freshly packed &amp; shipped within 3–5 days</p>
+            </div>
+            <button type="button" class="drawer-close-btn" onclick="closeCartDrawer()" aria-label="Close Cart">✕</button>
         </div>
 
+        <!-- 3-Step Checkout Progress -->
+        <div class="checkout-steps" id="checkout-steps-bar">
+            <button type="button" class="step-item active" id="step-ind-1" onclick="goToCheckoutStep(1)">
+                <span class="step-num">1</span>
+                <span>Cart</span>
+            </button>
+            <div class="step-connector"></div>
+            <button type="button" class="step-item" id="step-ind-2" onclick="goToCheckoutStep(2)">
+                <span class="step-num">2</span>
+                <span>Details</span>
+            </button>
+            <div class="step-connector"></div>
+            <button type="button" class="step-item" id="step-ind-3" onclick="goToCheckoutStep(3)">
+                <span class="step-num">3</span>
+                <span>UPI Pay</span>
+            </button>
+        </div>
 
-        <!-- Customer Details & Order Summary Container -->
-        <div id="checkout-container" class="checkout-container" style="display: none;">
-            
-            <!-- Live Cart Review & Edit Card -->
-            <div class="card summary-card" style="margin-bottom: 24px;">
-                <h2>Review Your Order</h2>
-                <p style="color: #64748B; font-size: 0.9rem; margin-bottom: 16px;">Need to change or remove an item? Adjust quantities above or clear items below.</p>
-                <div id="live-cart-items-list" style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 16px;">
-                    <!-- Dynamic Cart Items -->
+        <div class="drawer-body">
+            <!-- STEP 1: Cart Items -->
+            <div id="checkout-step-1" class="checkout-step-panel">
+                <div id="drawer-empty-cart" class="drawer-empty-state" style="display: none;">
+                    <div class="empty-bag-icon">🛍️</div>
+                    <h3>Your cart is empty</h3>
+                    <p>Explore our freshly made poha crunch, sunnundalu, ladoos, and podis to get started.</p>
+                    <button type="button" class="btn-primary" onclick="closeCartDrawer()">Browse Savouries</button>
                 </div>
-                <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1.5px dashed rgba(254, 215, 170, 0.8); padding-top: 14px;">
-                    <span style="font-weight: 800; color: #475569; font-size: 0.95rem;">Current Subtotal:</span>
-                    <strong id="live-cart-subtotal" style="color: #EA580C; font-size: 1.25rem;">₹0</strong>
+
+                <div id="drawer-cart-content">
+                    <div id="drawer-mov-banner" class="drawer-mov-banner">
+                        <div class="drawer-mov-text">
+                            <span id="drawer-mov-label">Add ₹200 more to reach minimum order</span>
+                            <strong id="drawer-mov-amount">₹0 / ₹200</strong>
+                        </div>
+                        <div class="mov-progress-track">
+                            <div id="drawer-mov-progress" class="mov-progress-fill" style="width: 0%;"></div>
+                        </div>
+                    </div>
+
+                    <div id="drawer-cart-items" class="drawer-cart-items">
+                        <!-- Dynamic Cart Item Rows -->
+                    </div>
+
+                    <div id="drawer-step1-summary" class="drawer-price-card">
+                        <div class="price-row">
+                            <span>Items Subtotal</span>
+                            <strong id="drawer-subtotal">₹0</strong>
+                        </div>
+                        <div class="price-row">
+                            <span>Delivery Charges <small>(3–5 working days)</small></span>
+                            <strong>₹50</strong>
+                        </div>
+                        <div class="price-row grand-total-row">
+                            <span>Estimated Total</span>
+                            <strong id="drawer-estimated-total" class="grand-total-text">₹50</strong>
+                        </div>
+                    </div>
                 </div>
             </div>
 
-            <!-- Step 1: Customer Info Form -->
-            <div id="customer-info-card" class="card summary-card">
-                <h2>Customer & Delivery Details</h2>
-                <form id="checkout-form" onsubmit="generateOrderSummary(event)">
-                    <div class="form-grid">
+            <!-- STEP 2: Delivery & Customer Details -->
+            <div id="checkout-step-2" class="checkout-step-panel" style="display: none;">
+                <div id="checkout-auth-banner" class="checkout-auth-banner">
+                    <div class="auth-banner-copy">
+                        <strong>Faster checkout &amp; order history</strong>
+                        <span>Sign in or create an account to save your delivery details in Firestore.</span>
+                    </div>
+                    <button type="button" class="btn-outline-sm" onclick="openAuthModal('signup')">Sign Up / In</button>
+                </div>
+
+                <div id="checkout-signed-in-banner" class="checkout-signed-in-banner" style="display: none;">
+                    <div>
+                        <span class="signed-in-dot"></span>
+                        Signed in as <strong id="checkout-user-badge">-</strong>
+                    </div>
+                    <button type="button" class="link-btn" onclick="openAccountDrawer('orders')">Order History</button>
+                </div>
+
+                <form id="checkout-form" class="checkout-form" onsubmit="handleDetailsSubmit(event)">
+                    <div class="form-group">
+                        <label for="cust-name">Full Name *</label>
+                        <input type="text" id="cust-name" class="form-control" required placeholder="Enter your full name">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="cust-phone">Phone / WhatsApp Number *</label>
+                        <input type="tel" id="cust-phone" class="form-control" required placeholder="10-digit mobile number" pattern="[0-9+\s\-]{10,15}">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="cust-address">Street Address / Door No / Landmark *</label>
+                        <textarea id="cust-address" class="form-control" rows="2" required placeholder="House/Flat No., Street, Area, Landmark"></textarea>
+                    </div>
+
+                    <div class="form-row-2">
                         <div class="form-group">
-                            <label for="cust-name">Full Name *</label>
-                            <input type="text" id="cust-name" class="form-control" required placeholder="Enter your name">
+                            <label for="cust-city">City / Town *</label>
+                            <input type="text" id="cust-city" class="form-control" required placeholder="e.g. Chennai">
                         </div>
                         <div class="form-group">
-                            <label for="cust-phone">Phone / WhatsApp Number *</label>
-                            <input type="tel" id="cust-phone" class="form-control" required placeholder="10-digit mobile number">
+                            <label for="cust-pincode">Pincode *</label>
+                            <input type="text" id="cust-pincode" class="form-control" required placeholder="6-digit pincode" maxlength="6" pattern="[0-9]{6}">
                         </div>
                     </div>
-                    <div class="form-group" style="margin-top: 14px;">
-                        <label for="cust-address">Delivery Address *</label>
-                        <textarea id="cust-address" class="form-control" rows="3" required placeholder="Complete door address, street, landmark, area, pincode"></textarea>
+
+                    <div class="form-group">
+                        <label for="cust-notes">Order Notes (Optional)</label>
+                        <input type="text" id="cust-notes" class="form-control" placeholder="e.g. Call before delivery, gift pack">
                     </div>
-                    <button type="submit" class="btn-primary" style="width: 100%; margin-top: 18px; font-size: 1.05rem;">
-                        Proceed to Payment
-                    </button>
+
+                    <label id="save-profile-label" class="checkbox-row" style="display: none;">
+                        <input type="checkbox" id="save-checkout-profile" checked>
+                        <span>Save these delivery details to my profile for future orders</span>
+                    </label>
                 </form>
             </div>
 
-            <!-- Step 2: Final Order Summary & UPI Payment -->
-            <div id="order-summary-card" class="card summary-card" style="display: none;">
-                <h2 style="text-align: center; margin-bottom: 20px;">Order Summary</h2>
-                
-                <div class="summary-details">
-                    <div class="summary-row">
-                        <span class="summary-label">CUSTOMER DETAILS</span>
-                        <span class="summary-val" id="sum-cust-info">-</span>
-                    </div>
-                    <div class="summary-row">
-                        <span class="summary-label">ITEMS ORDERED</span>
-                        <div class="summary-val" id="sum-items-list">-</div>
-                    </div>
-                    <div class="summary-row">
-                        <span class="summary-label">DELIVERY ADDRESS</span>
-                        <span class="summary-val" id="sum-cust-address">-</span>
+            <!-- STEP 3: Final Order Summary & UPI Gateway -->
+            <div id="checkout-step-3" class="checkout-step-panel" style="display: none;">
+                <div id="order-saved-banner" class="order-saved-banner" style="display: none;">
+                    <div>
+                        <strong>Order Saved to Your History!</strong>
+                        <p>Reference <code id="saved-order-ref">#KBS-0000</code> has been recorded. Complete UPI payment &amp; send your receipt on WhatsApp.</p>
                     </div>
                 </div>
 
-                <hr class="summary-divider">
+                <div class="review-summary-box">
+                    <div class="summary-block">
+                        <span class="summary-label">DELIVERING TO</span>
+                        <div class="summary-val" id="sum-cust-info">-</div>
+                        <div class="summary-subval" id="sum-cust-address">-</div>
+                        <div class="summary-notes-val" id="sum-cust-notes-wrap" style="display: none;">
+                            Note: <span id="sum-cust-notes"></span>
+                        </div>
+                    </div>
 
-                <div class="pricing-breakdown">
-                    <div class="price-row">
-                        <span>Items Subtotal</span>
-                        <strong id="sum-subtotal">₹0</strong>
+                    <div class="summary-block">
+                        <span class="summary-label">ITEMS IN THIS ORDER</span>
+                        <div class="summary-items-list" id="sum-items-list">-</div>
                     </div>
-                    <div class="price-row">
-                        <span>
-                            Delivery Charges
-                            <br><small style="color: #64748B; font-weight: 500;">Will be delivered within 3 to 5 working days</small>
-                        </span>
-                        <strong>₹50</strong>
-                    </div>
-                    <div class="price-row grand-total-row">
-                        <span>Grand Total</span>
-                        <strong id="sum-grand-total" class="grand-total-text">₹0</strong>
+
+                    <div class="pricing-breakdown">
+                        <div class="price-row">
+                            <span>Items Subtotal</span>
+                            <strong id="sum-subtotal">₹0</strong>
+                        </div>
+                        <div class="price-row">
+                            <span>Delivery Charges <small>(3–5 working days)</small></span>
+                            <strong>₹50</strong>
+                        </div>
+                        <div class="price-row grand-total-row">
+                            <span>Grand Total</span>
+                            <strong id="sum-grand-total" class="grand-total-text">₹0</strong>
+                        </div>
                     </div>
                 </div>
 
-                <!-- Scan & Pay UPI Box -->
+                <!-- Scan & Pay UPI Gateway (Same UPI Redirect) -->
                 <div class="payment-box">
-                    <h3>Scan & Pay via UPI</h3>
-                    <p class="payment-sub">Scan using GPay, PhonePe, Paytm or any UPI app</p>
-                    
+                    <div class="payment-badge">UPI PAYMENT GATEWAY</div>
+                    <h3>Scan &amp; Pay via UPI</h3>
+                    <p class="payment-sub">Use GPay, PhonePe, Paytm, BHIM or any UPI app</p>
+
                     <div class="qr-container">
                         <img src="../Assets/payment-qr.jpeg" alt="UPI Payment QR Code" class="qr-code-img" onerror="this.onerror=null; this.src='../Assets/upi-qr.png';">
                     </div>
 
                     <div class="upi-id-badge-wrapper">
-                        <a href="upi://pay?pa=kbsavouries@upi&pn=KB%20Savouries&cu=INR" id="upi-pay-link" class="upi-clickable-pill">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color: #EA580C; vertical-align: middle; margin-right: 6px;">
+                        <a href="upi://pay?pa=kbsavouries@upi&pn=KB%20Savouries&cu=INR" id="upi-pay-link" class="upi-clickable-pill" onclick="handleUpiRedirectClick()">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="color: #EA580C; flex-shrink: 0;">
                                 <rect x="2" y="5" width="20" height="14" rx="2"></rect>
                                 <line x1="2" y1="10" x2="22" y2="10"></line>
                             </svg>
-                            <span>Pay via UPI ID: <strong>kbsavouries@upi</strong></span>
+                            <span>Pay via UPI: <strong>kbsavouries@upi</strong></span>
                             <span class="upi-tap-hint">Tap to Pay ⚡</span>
                         </a>
-                    </div>
+                        <button type="button" id="copy-upi-btn" class="btn-copy-upi" onclick="copyUpiId()" title="Copy UPI ID">
+                            Copy ID
+                        </button>
                     </div>
 
-                    <p class="post-pay-text">After completing payment, click below to confirm your order on WhatsApp with receipt screenshot.</p>
-                    
-                    <button type="button" class="btn-whatsapp" onclick="sendWhatsAppOrder()">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="margin-right: 8px;">
+                    <p class="post-pay-text">After paying via UPI, tap below to save your order and send confirmation + receipt screenshot on WhatsApp.</p>
+
+                    <button type="button" id="btn-whatsapp-confirm" class="btn-whatsapp" onclick="confirmAndSendWhatsAppOrder()">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink: 0;">
                             <path d="M12.012 2c-5.506 0-9.989 4.478-9.99 9.984 0 1.762.459 3.48 1.333 5.001l-1.416 5.172 5.293-1.388c1.464.798 3.115 1.218 4.776 1.219h.004c5.505 0 9.988-4.478 9.989-9.985 0-2.668-1.038-5.176-2.925-7.062a9.923 9.923 0 0 0-7.064-2.942z"/>
                         </svg>
-                        Confirm Order via WhatsApp
+                        <span>Confirm Order via WhatsApp</span>
                     </button>
                 </div>
             </div>
-    </main>
+        </div>
 
-    <!-- Custom Modal -->
+        <div class="drawer-footer" id="drawer-footer">
+            <!-- Step 1 Footer -->
+            <div id="footer-step-1" class="drawer-footer-actions">
+                <button type="button" class="btn-outline" id="btn-clear-cart" onclick="clearCartConfirm()">Clear</button>
+                <button type="button" class="btn-primary" id="btn-to-step-2" onclick="proceedToDeliveryDetails()">Proceed to Details →</button>
+            </div>
+            <!-- Step 2 Footer -->
+            <div id="footer-step-2" class="drawer-footer-actions" style="display: none;">
+                <button type="button" class="btn-outline" onclick="goToCheckoutStep(1)">← Back to Cart</button>
+                <button type="submit" form="checkout-form" class="btn-primary">Continue to Payment →</button>
+            </div>
+            <!-- Step 3 Footer -->
+            <div id="footer-step-3" class="drawer-footer-actions" style="display: none;">
+                <button type="button" class="btn-outline" onclick="goToCheckoutStep(2)">← Edit Details</button>
+                <button type="button" class="btn-outline" id="btn-start-fresh-order" onclick="startNewOrderAfterCheckout()" style="display: none;">Start New Order</button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Account & Order History Drawer -->
+    <div id="account-drawer-backdrop" class="drawer-backdrop" style="display: none;" onclick="closeAccountDrawer()"></div>
+    <aside id="account-drawer" class="side-drawer" aria-hidden="true" aria-label="Account and Order History">
+        <div class="drawer-header">
+            <div class="account-header-profile">
+                <div class="account-avatar" id="account-avatar-initials">KB</div>
+                <div>
+                    <h2 id="account-user-name">My Account</h2>
+                    <p id="account-user-email" class="drawer-subtitle">-</p>
+                </div>
+            </div>
+            <button type="button" class="drawer-close-btn" onclick="closeAccountDrawer()" aria-label="Close Account Drawer">✕</button>
+        </div>
+
+        <div class="account-tabs">
+            <button type="button" id="acct-tab-orders" class="account-tab active" onclick="switchAccountTab('orders')">Order History</button>
+            <button type="button" id="acct-tab-profile" class="account-tab" onclick="switchAccountTab('profile')">Saved Details</button>
+        </div>
+
+        <div class="drawer-body">
+            <!-- Order History Panel -->
+            <div id="acct-panel-orders">
+                <div class="panel-top-row">
+                    <span class="panel-caption">Your past online orders</span>
+                    <button type="button" class="link-btn" onclick="loadUserOrders()">↻ Refresh</button>
+                </div>
+                <div id="order-history-list" class="order-history-list">
+                    <!-- Rendered dynamically from Firestore -->
+                </div>
+            </div>
+
+            <!-- Saved Delivery Details Panel -->
+            <div id="acct-panel-profile" style="display: none;">
+                <p class="panel-caption" style="margin-bottom: 14px;">Update your saved delivery details for instant checkout auto-fill.</p>
+                <form id="profile-form" class="checkout-form" onsubmit="saveAccountProfile(event)">
+                    <div class="form-group">
+                        <label for="prof-name">Full Name *</label>
+                        <input type="text" id="prof-name" class="form-control" required placeholder="Your full name">
+                    </div>
+                    <div class="form-group">
+                        <label for="prof-phone">Phone / WhatsApp *</label>
+                        <input type="tel" id="prof-phone" class="form-control" required placeholder="10-digit mobile number">
+                    </div>
+                    <div class="form-group">
+                        <label for="prof-address">Delivery Address</label>
+                        <textarea id="prof-address" class="form-control" rows="2" placeholder="Door No., Street, Landmark"></textarea>
+                    </div>
+                    <div class="form-row-2">
+                        <div class="form-group">
+                            <label for="prof-city">City / Town</label>
+                            <input type="text" id="prof-city" class="form-control" placeholder="e.g. Chennai">
+                        </div>
+                        <div class="form-group">
+                            <label for="prof-pincode">Pincode</label>
+                            <input type="text" id="prof-pincode" class="form-control" maxlength="6" placeholder="6-digit pincode">
+                        </div>
+                    </div>
+                    <button type="submit" id="btn-save-profile" class="btn-primary" style="margin-top: 8px;">Save Checkout Details</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="drawer-footer">
+            <div class="drawer-footer-actions">
+                <button type="button" class="btn-outline" onclick="closeAccountDrawer()">Continue Shopping</button>
+                <button type="button" class="btn-danger-outline" onclick="handleSignOut()">Sign Out</button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Auth Modal (Sign In / Sign Up) -->
+    <div id="auth-modal-overlay" class="custom-modal-overlay" style="display: none;" onclick="if(event.target === this) closeAuthModal()">
+        <div class="auth-modal-card">
+            <button type="button" class="modal-close-x" onclick="closeAuthModal()" aria-label="Close">✕</button>
+            <div class="auth-modal-brand">
+                <img src="../Assets/logo.png" alt="KB Savouries" onerror="this.style.display='none'">
+                <span>KB SAVOURIES ACCOUNT</span>
+            </div>
+            <h3 id="auth-modal-heading">Welcome Back</h3>
+            <p class="auth-modal-sub">Save your delivery details and keep track of every order.</p>
+
+            <div class="auth-mode-tabs">
+                <button type="button" id="tab-signin" class="auth-tab active" onclick="switchAuthMode('signin')">Sign In</button>
+                <button type="button" id="tab-signup" class="auth-tab" onclick="switchAuthMode('signup')">Create Account</button>
+            </div>
+
+            <div id="auth-error-box" class="auth-alert error" style="display: none;"></div>
+            <div id="auth-success-box" class="auth-alert success" style="display: none;"></div>
+
+            <!-- Sign In Form -->
+            <form id="signin-form" class="auth-form" onsubmit="handleSignInSubmit(event)">
+                <div class="form-group">
+                    <label for="signin-email">Email Address</label>
+                    <input type="email" id="signin-email" class="form-control" required placeholder="you@example.com">
+                </div>
+                <div class="form-group">
+                    <label for="signin-password">Password</label>
+                    <div class="password-input-wrap">
+                        <input type="password" id="signin-password" class="form-control" required placeholder="Enter password">
+                        <button type="button" class="toggle-pw-btn" onclick="togglePasswordVisibility('signin-password', this)">Show</button>
+                    </div>
+                </div>
+                <div class="auth-forgot-row">
+                    <button type="button" class="link-btn" onclick="handlePasswordReset()">Forgot password?</button>
+                </div>
+                <button type="submit" id="btn-signin-submit" class="btn-primary">Sign In</button>
+            </form>
+
+            <!-- Sign Up Form -->
+            <form id="signup-form" class="auth-form" style="display: none;" onsubmit="handleSignUpSubmit(event)">
+                <div class="form-group">
+                    <label for="signup-name">Full Name *</label>
+                    <input type="text" id="signup-name" class="form-control" required placeholder="Your full name">
+                </div>
+                <div class="form-group">
+                    <label for="signup-phone">Phone / WhatsApp Number *</label>
+                    <input type="tel" id="signup-phone" class="form-control" required placeholder="10-digit mobile number">
+                </div>
+                <div class="form-group">
+                    <label for="signup-email">Email Address *</label>
+                    <input type="email" id="signup-email" class="form-control" required placeholder="you@example.com">
+                </div>
+                <div class="form-group">
+                    <label for="signup-password">Create Password *</label>
+                    <div class="password-input-wrap">
+                        <input type="password" id="signup-password" class="form-control" required minlength="6" placeholder="Minimum 6 characters">
+                        <button type="button" class="toggle-pw-btn" onclick="togglePasswordVisibility('signup-password', this)">Show</button>
+                    </div>
+                </div>
+                <button type="submit" id="btn-signup-submit" class="btn-primary">Create Account</button>
+            </form>
+
+            <p class="auth-guest-note">Prefer not to sign up? You can always <button type="button" class="link-btn" onclick="closeAuthModal()">checkout as a guest</button>.</p>
+        </div>
+    </div>
+
+    <!-- Custom Notice / Confirm Modal -->
     <div id="custom-modal" class="custom-modal-overlay" style="display: none;">
         <div class="custom-modal-card">
             <h3 id="modal-title">Notice</h3>
             <p id="modal-message">Message here...</p>
             <div class="custom-modal-actions">
-                <button id="modal-btn-primary" class="btn-primary">Okay</button>
+                <button type="button" id="modal-btn-secondary" class="btn-outline" style="display: none;">Cancel</button>
+                <button type="button" id="modal-btn-primary" class="btn-primary">Okay</button>
             </div>
         </div>
     </div>
 
-    <script type="module" src="../js/order.js?v=1.4"></script>
+    <!-- Toast Notifications -->
+    <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+    <script type="module" src="../js/order.js?v=2.0"></script>
 </body>
 </html>

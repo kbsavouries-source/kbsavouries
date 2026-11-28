@@ -1,5 +1,6 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.0.0/firebase-app.js";
 import { getFirestore, collection, getDocs, addDoc, updateDoc, deleteDoc, doc } from "https://www.gstatic.com/firebasejs/13.0.0/firebase-firestore.js";
+import { getAuth } from "https://www.gstatic.com/firebasejs/13.0.0/firebase-auth.js";
 
 const firebaseConfig = {
     apiKey: "AIzaSyCullX49Und6AmRgg8UL9hP1cLvQ-KVnEI",
@@ -10,8 +11,9 @@ const firebaseConfig = {
     appId: "1:805966330754:web:22cf30e2499298e4456d9b"
 };
 
-const firebaseApp = initializeApp(firebaseConfig);
+export const firebaseApp = initializeApp(firebaseConfig);
 export const db = getFirestore(firebaseApp);
+export const auth = getAuth(firebaseApp);
 
 // Shared Global App State Object
 export let appData = {
