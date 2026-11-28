@@ -259,7 +259,7 @@ function toggleRecipe(cardElement) {
     cardElement.setAttribute('aria-expanded', cardElement.classList.contains('expanded'));
     const toggleText = cardElement.querySelector('.toggle-text');
     if (toggleText) {
-      const isBenefit = cardElement.closest('.recipes-section') !== null;
+      const isBenefit = cardElement.closest('.recipes-section, .spotlight-section') !== null;
       if (isBenefit) {
         toggleText.textContent = cardElement.classList.contains('expanded') ? 'Show Less' : 'Learn More';
       } else {
@@ -271,6 +271,34 @@ function toggleRecipe(cardElement) {
     }
   }
 }
+
+function switchSpotlightProduct(key, tabBtn) {
+  playCrunchSound();
+  document.querySelectorAll('.spotlight-tab').forEach((btn) => {
+    const isTarget = btn === tabBtn;
+    btn.classList.toggle('active', isTarget);
+    btn.setAttribute('aria-selected', isTarget ? 'true' : 'false');
+  });
+
+  document.querySelectorAll('.spotlight-panel').forEach((panel) => {
+    const isMatch = panel.id === `spotlight-${key}`;
+    panel.classList.toggle('active', isMatch);
+    panel.hidden = !isMatch;
+    if (isMatch && typeof gsap !== 'undefined') {
+      const cards = panel.querySelectorAll('.recipe-card');
+      gsap.fromTo(
+        cards,
+        { y: 16, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.45, stagger: 0.06, ease: 'power3.out', clearProps: 'transform,opacity' }
+      );
+    }
+  });
+
+  if (typeof ScrollTrigger !== 'undefined') {
+    ScrollTrigger.refresh();
+  }
+}
+window.switchSpotlightProduct = switchSpotlightProduct;
 
 function scrollCarousel(gridId, direction) {
   playCrunchSound();

@@ -1405,6 +1405,22 @@ window.switchAccountTab = function (tab) {
 // ==========================================================================
 export function initOrderStorefront() {
     loadCartFromStorage();
+
+    // Optional deep-link support from landing page menu cards (?product=...)
+    try {
+        const params = new URLSearchParams(window.location.search);
+        const linkedProduct = params.get('product');
+        if (linkedProduct) {
+            const matched = PRODUCTS.find((p) => p.id === linkedProduct);
+            if (matched) {
+                state.activeCategory = CATEGORY_MAP[matched.id] || 'all';
+                document.querySelectorAll('.category-pill').forEach((btn) => {
+                    btn.classList.toggle('active', btn.dataset.category === state.activeCategory);
+                });
+            }
+        }
+    } catch {}
+
     renderAllCartUI();
     updateAccountUI();
 

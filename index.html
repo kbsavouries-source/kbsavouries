@@ -3,54 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>KB Savouries</title>
+  <title>KB Savouries — Freshly Made Traditional South Indian Snacks</title>
+  <meta name="description" content="Authentic homemade South Indian savouries, sunnundalu, rava ladoo, idly podi & gongura chutney. Prepared fresh only after you order.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=3.0">
   <link rel="manifest" href="/manifest.json">
   <meta name="theme-color" content="#FFF7ED">
-
-    <style>
-      /* ---------- Reviews slideshow ---------- */
-      .kb-reviews { --per-view: 1; max-width: 1000px; margin: 0 auto; }
-      .kb-reviews-viewport { overflow: hidden; border-radius: 20px; padding: 6px 0 14px; }
-      .kb-reviews-track { display: flex; align-items: stretch; transition: transform 0.5s cubic-bezier(0.22, 0.61, 0.36, 1); will-change: transform; }
-      .kb-slide { flex: 0 0 calc(100% / var(--per-view)); padding: 0 10px; box-sizing: border-box; display: flex; }
-      .kb-review-card {
-        width: 100%; box-sizing: border-box; padding: 24px;
-        background: rgba(255, 255, 255, 0.75);
-        backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-        border: 1.5px solid rgba(255, 255, 255, 0.9); border-radius: 20px;
-        box-shadow: 0 10px 30px rgba(15, 23, 42, 0.04);
-        display: flex; flex-direction: column; justify-content: space-between;
-      }
-      .kb-review-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 8px; }
-      .kb-review-name { font-size: 1.05rem; color: #0F172A; }
-      .kb-review-stars { color: #F59E0B; font-size: 1.1rem; letter-spacing: 2px; white-space: nowrap; }
-      .kb-review-product { font-size: 0.75rem; font-weight: 800; color: #EA580C; text-transform: uppercase; margin-bottom: 12px; }
-      .kb-review-comment { color: #475569; font-size: 0.92rem; line-height: 1.5; margin: 0 0 16px; }
-      .kb-review-foot { font-size: 0.75rem; color: #94A3B8; border-top: 1px solid rgba(254, 215, 170, 0.5); padding-top: 10px; }
-      .kb-review-note { text-align: center; justify-content: center; color: #475569; font-size: 1rem; font-weight: 600; min-height: 140px; align-items: center; }
-      .kb-reviews-controls { display: flex; justify-content: space-between; align-items: center; padding: 0 10px; }
-      .kb-reviews-controls[hidden] { display: none; }
-      .kb-reviews-counter { font-size: 0.8rem; font-weight: 800; color: #475569; letter-spacing: 1px; }
-      .kb-arrow-box {
-        width: 48px; height: 48px; border-radius: 14px; cursor: pointer;
-        background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-        border: 1.5px solid rgba(255, 255, 255, 0.9); box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
-        color: #EA580C; font-size: 1.8rem; line-height: 1; padding: 0 0 4px;
-        display: flex; align-items: center; justify-content: center;
-        transition: background 0.2s, color 0.2s, transform 0.2s, opacity 0.2s;
-      }
-      .kb-arrow-box:hover:not(:disabled) { background: #EA580C; color: #fff; transform: translateY(-2px); }
-      .kb-arrow-box:focus-visible { outline: 3px solid #F59E0B; outline-offset: 2px; }
-      .kb-arrow-box:disabled { opacity: 0.35; cursor: default; }
-      @media (min-width: 640px)  { .kb-reviews { --per-view: 2; } }
-      @media (min-width: 960px)  { .kb-reviews { --per-view: 3; } }
-      @media (prefers-reduced-motion: reduce) { .kb-reviews-track { transition: none; } }
-    </style>
 </head>
 <body>
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
@@ -58,15 +19,30 @@
   <!-- Main Website Wrapper -->
   <div id="main-content" class="main-content">
 
+    <!-- Top Announcement Strip -->
+    <div class="announcement-bar">
+      <span>Prepared fresh <strong>only after you order</strong> • Min. online order ₹200 • Ships in 3–5 working days</span>
+      <a href="pages/order.html" class="announcement-cta">Shop Now &rarr;</a>
+    </div>
+
     <!-- Header -->
     <nav class="navbar">
       <a href="index.html" id="logo-link" class="nav-brand" style="text-decoration: none; color: inherit; cursor: pointer;">
+        <img src="Assets/logo.png" alt="" class="nav-logo" onerror="this.style.display='none'">
         <span class="logo-text">KB SAVOURIES</span>
         <span class="badge-vegan">100% Veg</span>
       </a>
 
+      <div class="desktop-nav">
+        <a href="#menu" class="nav-link">Menu</a>
+        <a href="#benefits" class="nav-link">Why Fresh</a>
+        <a href="#reviews" class="nav-link">Reviews</a>
+        <a href="#taste-test" class="nav-link">Taste Test</a>
+        <a href="pages/about.html" class="nav-link">Our Story</a>
+      </div>
+
       <div class="nav-right desktop-order">
-        <a href="pages/order.html" class="btn btn-order">ORDER FRESH</a>
+        <a href="pages/order.html" class="btn btn-order">ORDER FRESH &rarr;</a>
       </div>
 
       <!-- Mobile Hamburger Toggle Button -->
@@ -80,14 +56,18 @@
     <!-- Mobile Dropdown Menu Drawer -->
     <div class="mobile-menu-drawer" id="mobileMenuDrawer">
       <div class="mobile-menu-links">
-        <a href="pages/order.html" class="mobile-nav-link" onclick="toggleMobileMenu()">Shop</a>
+        <a href="#menu" class="mobile-nav-link" onclick="toggleMobileMenu()">Signature Menu</a>
+        <a href="#benefits" class="mobile-nav-link" onclick="toggleMobileMenu()">Why Fresh</a>
+        <a href="#reviews" class="mobile-nav-link" onclick="toggleMobileMenu()">Reviews</a>
+        <a href="#taste-test" class="mobile-nav-link" onclick="toggleMobileMenu()">Taste Test</a>
+        <a href="pages/about.html" class="mobile-nav-link" onclick="toggleMobileMenu()">Our Story</a>
       </div>
       <div class="mobile-menu-footer">
-        <a href="pages/order.html" class="btn btn-order btn-mobile-order" onclick="toggleMobileMenu()">ORDER FRESH</a>
+        <a href="pages/order.html" class="btn btn-order btn-mobile-order" onclick="toggleMobileMenu()">ORDER FRESH &rarr;</a>
       </div>
     </div>
 
-    <!-- Hero: cover photo shown in full, content band below -->
+    <!-- Hero: Cover Showcase + Above-the-Fold Value & Conversion Band -->
     <section id="video-story" class="kbh" aria-roledescription="carousel" aria-label="KB Savouries highlights">
       <div class="kbh-stage">
         <div class="kbh-slides" aria-hidden="true">
@@ -96,6 +76,10 @@
           <div class="kbh-slide" style="background-image:url('Assets/cover-image-3.png')"></div>
           <div class="kbh-slide" style="background-image:url('Assets/cover-image-4.png')"></div>
           <div class="kbh-slide" style="background-image:url('Assets/cover-image-5.png')"></div>
+        </div>
+        <div class="kbh-stage-badge">
+          <span class="stage-dot"></span>
+          <span>Small-Batch Kitchen • Chennai</span>
         </div>
       </div>
 
@@ -107,26 +91,26 @@
           </div>
           <div class="kbh-side">
             <h2 class="kbh-sub">Why KB Savouries?</h2>
-            <p class="kbh-lead">Prepared only after you place your order</p>
+            <p class="kbh-lead">Every batch is roasted and packed <strong>only after you place your order</strong> — never sitting on dusty store shelves.</p>
             <div class="kbh-actions">
-              <a href="pages/order.html" class="kbh-btn kbh-btn-gold">Shop Now <span aria-hidden="true">&rarr;</span></a>
-              <a href="pages/about.html" class="kbh-link">Our story <span aria-hidden="true">&rarr;</span></a>
+              <a href="pages/order.html" class="kbh-btn kbh-btn-gold">Order Fresh <span aria-hidden="true">&rarr;</span></a>
+              <a href="#menu" class="kbh-link">Explore Menu <span aria-hidden="true">&darr;</span></a>
+              <a href="pages/about.html" class="kbh-link-subtle">Our Story</a>
             </div>
             <ul class="kbh-trust">
               <li>100% Veg</li>
-              <li>Prepared after you order</li>
+              <li>Zero Preservatives</li>
+              <li>FSSAI Certified</li>
             </ul>
           </div>
         </div>
       </div>
     </section>
 
-
     <!-- Marquee — auto horizontal scrolling keywords -->
     <section class="kb-marquee" data-marquee aria-hidden="true">
       <div class="marquee-viewport">
         <div class="marquee-track" data-marquee-track>
-          <!-- Two identical groups: seamless loop with or without JS -->
           <div class="marquee-group">
             <span>Taste the Tradition</span><i></i>
             <span class="o">Guilt Free Snacking</span><i></i>
@@ -149,42 +133,602 @@
       </div>
     </section>
 
-    <!-- Manifesto -->
+    <!-- Shoppable Signature Menu (Synced with Storefront Catalog) -->
+    <section id="menu" class="menu-showcase-section gsap-reveal">
+      <div class="container">
+        <div class="menu-header-row">
+          <div class="section-header menu-section-header">
+            <span class="section-eyebrow">FRESH-BATCH CATALOG</span>
+            <h2>Signature Snacks &amp; Pantry Staples</h2>
+            <p>Pick your favourite packs starting at ₹20 and check out effortlessly with instant UPI.</p>
+          </div>
+          <a href="pages/order.html" class="menu-view-all-btn">Open Full Cart Store &rarr;</a>
+        </div>
+
+        <div class="menu-grid">
+          <!-- 1. Poha Crunch -->
+          <article class="menu-card">
+            <div class="menu-card-media">
+              <img src="Assets/products-img/poha-crunch.png" alt="Poha Crunch" loading="lazy" decoding="async">
+              <span class="menu-badge popular">Popular</span>
+            </div>
+            <div class="menu-card-body">
+              <div class="menu-card-title-row">
+                <h3>Poha Crunch</h3>
+                <span class="menu-tamil">அவல் மிக்ஸர்</span>
+              </div>
+              <p class="menu-card-desc">Crisp flattened rice tossed with roasted peanuts, channa, curry leaves, and mild aromatic spices.</p>
+              <div class="menu-sizes">50g • 100g • 250g • 500g • 1Kg</div>
+              <div class="menu-card-foot">
+                <div class="menu-price">
+                  <small>Starting at</small>
+                  <strong>₹20</strong>
+                </div>
+                <a href="pages/order.html?product=poha-crunch" class="menu-order-btn">Order Pack &rarr;</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 2. Mini Sunnundalu -->
+          <article class="menu-card">
+            <div class="menu-card-media">
+              <img src="Assets/products-img/mini-sunnundalu.png" alt="Mini Sunnundalu" loading="lazy" decoding="async">
+              <span class="menu-badge special">Andhra Special</span>
+            </div>
+            <div class="menu-card-body">
+              <div class="menu-card-title-row">
+                <h3>Mini Sunnundalu</h3>
+                <span class="menu-tamil">உளுந்து உருண்டை</span>
+              </div>
+              <p class="menu-card-desc">Slow-roasted whole black gram ground and hand-rolled with pure cow ghee and unrefined jaggery.</p>
+              <div class="menu-sizes">12 pcs • 20 pcs</div>
+              <div class="menu-card-foot">
+                <div class="menu-price">
+                  <small>Starting at</small>
+                  <strong>₹180</strong>
+                </div>
+                <a href="pages/order.html?product=mini-sunnundalu" class="menu-order-btn">Order Pack &rarr;</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 3. Mini Rava Ladoo -->
+          <article class="menu-card">
+            <div class="menu-card-media">
+              <img src="Assets/products-img/mini-rava-ladoo.png" alt="Mini Rava Ladoo" loading="lazy" decoding="async">
+              <span class="menu-badge new">New</span>
+            </div>
+            <div class="menu-card-body">
+              <div class="menu-card-title-row">
+                <h3>Mini Rava Ladoo</h3>
+                <span class="menu-tamil">ரவா லட்டு</span>
+              </div>
+              <p class="menu-card-desc">Golden-roasted semolina pearls infused with cardamom, roasted cashews, and fragrant pure ghee.</p>
+              <div class="menu-sizes">12 pcs • 20 pcs</div>
+              <div class="menu-card-foot">
+                <div class="menu-price">
+                  <small>Starting at</small>
+                  <strong>₹150</strong>
+                </div>
+                <a href="pages/order.html?product=mini-rava-ladoo" class="menu-order-btn">Order Pack &rarr;</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 4. Idly Podi -->
+          <article class="menu-card">
+            <div class="menu-card-media">
+              <img src="Assets/products-img/idly-podi.png" alt="Idly Podi" loading="lazy" decoding="async">
+              <span class="menu-badge new">New</span>
+            </div>
+            <div class="menu-card-body">
+              <div class="menu-card-title-row">
+                <h3>Idly Podi</h3>
+                <span class="menu-tamil">இட்லிப் பொடி</span>
+              </div>
+              <p class="menu-card-desc">Stone-ground roasted lentils, dry red chilies, garlic, and curry leaves. Best paired with sesame oil or ghee.</p>
+              <div class="menu-sizes">100g • 250g</div>
+              <div class="menu-card-foot">
+                <div class="menu-price">
+                  <small>Starting at</small>
+                  <strong>₹55</strong>
+                </div>
+                <a href="pages/order.html?product=idly-podi" class="menu-order-btn">Order Pack &rarr;</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 5. Gongura Chutney -->
+          <article class="menu-card">
+            <div class="menu-card-media">
+              <img src="Assets/products-img/gongura-chutney.png" alt="Gongura Chutney" loading="lazy" decoding="async">
+              <span class="menu-badge new">New</span>
+            </div>
+            <div class="menu-card-body">
+              <div class="menu-card-title-row">
+                <h3>Gongura Chutney</h3>
+                <span class="menu-tamil">கொங்குரா சுட்னி</span>
+              </div>
+              <p class="menu-card-desc">Tangy farm-fresh sorrel leaves slow-cooked in pure cold-pressed sesame oil with heirloom spices.</p>
+              <div class="menu-sizes">100g • 250g</div>
+              <div class="menu-card-foot">
+                <div class="menu-price">
+                  <small>Starting at</small>
+                  <strong>₹100</strong>
+                </div>
+                <a href="pages/order.html?product=gongura-chutney" class="menu-order-btn">Order Pack &rarr;</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 6. Custom Bulk & Festive Orders -->
+          <article class="menu-card menu-card-bulk">
+            <div class="menu-card-bulk-top">
+              <span class="menu-badge bulk">Pure Tradition</span>
+              <h3>Custom Bulk &amp; Festive Gifting</h3>
+              <p class="menu-card-desc">Hosting a family celebration, corporate tea-break, or festive gifting? We pack fresh by the kilogram straight from our kitchen batches.</p>
+              <ul class="bulk-perks">
+                <li>Custom weight &amp; gift assortments</li>
+                <li>Dedicated WhatsApp order concierge</li>
+                <li>Freshly sealed on your event schedule</li>
+              </ul>
+            </div>
+            <div class="menu-card-foot">
+              <div class="menu-price">
+                <small>Packed by Kg</small>
+                <strong>Custom Quote</strong>
+              </div>
+              <a href="https://wa.me/919884049021?text=Hi!%20I%20would%20like%20to%20enquire%20about%20Custom%20Bulk%20Orders." target="_blank" rel="noopener" class="menu-order-btn menu-order-btn-dark">Enquire &rarr;</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Manifesto + 3-Step Craft Promise -->
     <section class="kb-manifesto">
       <div class="container">
         <p class="manifesto-eyebrow">Our Promise</p>
         <p class="manifesto-text" id="manifesto">Every pack is prepared <em>only after you order</em>. Small batches, traditional spices and honest ingredients, so every crunch tastes like <em>home</em>.</p>
+
+        <div class="craft-steps-grid gsap-reveal">
+          <div class="craft-step-card">
+            <span class="craft-step-num">01</span>
+            <h3>You Place Your Order</h3>
+            <p>Mix &amp; match any savouries, ladoos, or podis from ₹200 minimum order and pay in seconds via UPI.</p>
+          </div>
+          <div class="craft-step-card">
+            <span class="craft-step-num">02</span>
+            <h3>Fresh Batch Preparation</h3>
+            <p>Our kitchen roasts, grinds, and seasons your batch fresh — zero stale inventory or chemical preservatives.</p>
+          </div>
+          <div class="craft-step-card">
+            <span class="craft-step-num">03</span>
+            <h3>Sealed &amp; Delivered</h3>
+            <p>Hygienically packed to lock in aroma and crunch, arriving at your doorstep within 3–5 working days.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive "Inside Every Batch" Product Deep-Dive -->
+    <section id="benefits" class="spotlight-section gsap-reveal">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">INGREDIENT TRANSPARENCY</span>
+          <h2>Inside Every Batch</h2>
+          <p>Select a specialty below to explore its nutrition, heritage recipe, and why families love it.</p>
+        </div>
+
+        <div class="spotlight-tabs" role="tablist" aria-label="Choose product benefits">
+          <button type="button" class="spotlight-tab active" role="tab" aria-selected="true" onclick="switchSpotlightProduct('poha', this)">Poha Crunch</button>
+          <button type="button" class="spotlight-tab" role="tab" aria-selected="false" onclick="switchSpotlightProduct('sunnundalu', this)">Ulundhu Urundai</button>
+          <button type="button" class="spotlight-tab" role="tab" aria-selected="false" onclick="switchSpotlightProduct('podi', this)">Idly Podi</button>
+          <button type="button" class="spotlight-tab" role="tab" aria-selected="false" onclick="switchSpotlightProduct('gongura', this)">Gongura Chutney</button>
+        </div>
+
+        <!-- Panel 1: Poha Crunch -->
+        <div class="spotlight-panel active" id="spotlight-poha">
+          <div class="spotlight-layout">
+            <div class="poha-center-image-wrapper">
+              <img src="Assets/products-img/poha-crunch.png" alt="Poha Crunch" class="poha-center-img gsap-parallax-img" loading="lazy" decoding="async" width="800" height="800">
+            </div>
+            <div class="spotlight-content">
+              <div class="spotlight-title-block">
+                <h3>Why Poha Crunch?</h3>
+                <p>Discover why our traditional preparation elevates your everyday tea-time snacking.</p>
+              </div>
+              <div class="benefit-cards-grid">
+                <article class="recipe-card" tabindex="0" role="button" aria-expanded="false" onclick="toggleRecipe(this)">
+                  <div class="recipe-card-header">
+                    <h3>100% Veg &amp; Plant-Based</h3>
+                    <p class="recipe-desc">Crafted completely free from dairy and animal fats, keeping your snack clean and natural.</p>
+                    <div class="recipe-toggle">
+                      <span class="toggle-text">Learn More</span>
+                      <svg class="toggle-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </div>
+                  </div>
+                  <div class="recipe-details">
+                    <h4>Why It Matters</h4>
+                    <ul>
+                      <li>Zero animal fats or hidden milk solids.</li>
+                      <li>Ethically prepared with wholesome plant ingredients.</li>
+                      <li>Light on the stomach for guilt-free daily munching.</li>
+                    </ul>
+                  </div>
+                </article>
+
+                <article class="recipe-card" tabindex="0" role="button" aria-expanded="false" onclick="toggleRecipe(this)">
+                  <div class="recipe-card-header">
+                    <h3>Light &amp; Easily Digestible</h3>
+                    <p class="recipe-desc">Flattened rice is naturally gentle on digestion compared to heavy fried market snacks.</p>
+                    <div class="recipe-toggle">
+                      <span class="toggle-text">Learn More</span>
+                      <svg class="toggle-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </div>
+                  </div>
+                  <div class="recipe-details">
+                    <h4>Why It Matters</h4>
+                    <ul>
+                      <li>Quickly metabolizes to provide sustained energy.</li>
+                      <li>Low gluten profile compared to heavy wheat savouries.</li>
+                      <li>Zero bloating after a satisfying tea-time session.</li>
+                    </ul>
+                  </div>
+                </article>
+
+                <article class="recipe-card" tabindex="0" role="button" aria-expanded="false" onclick="toggleRecipe(this)">
+                  <div class="recipe-card-header">
+                    <h3>Zero Artificial Preservatives</h3>
+                    <p class="recipe-desc">Prepared in small kitchen batches, avoiding chemical additives and artificial enhancers.</p>
+                    <div class="recipe-toggle">
+                      <span class="toggle-text">Learn More</span>
+                      <svg class="toggle-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </div>
+                  </div>
+                  <div class="recipe-details">
+                    <h4>Why It Matters</h4>
+                    <ul>
+                      <li>Authentic homemade taste without shelf-life chemicals.</li>
+                      <li>Seasoned with real, traditional culinary spices.</li>
+                      <li>Fresh batches prepared with rigorous hygiene.</li>
+                    </ul>
+                  </div>
+                </article>
+
+                <article class="recipe-card" tabindex="0" role="button" aria-expanded="false" onclick="toggleRecipe(this)">
+                  <div class="recipe-card-header">
+                    <h3>Rich in Iron &amp; Minerals</h3>
+                    <p class="recipe-desc">Poha is a wholesome natural source of essential iron, supporting vitality and wellness.</p>
+                    <div class="recipe-toggle">
+                      <span class="toggle-text">Learn More</span>
+                      <svg class="toggle-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </div>
+                  </div>
+                  <div class="recipe-details">
+                    <h4>Why It Matters</h4>
+                    <ul>
+                      <li>Helps maintain daily iron balance.</li>
+                      <li>Good source of healthy complex carbohydrates.</li>
+                      <li>Nutritious snack option for the whole family.</li>
+                    </ul>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel 2: Ulundhu Urundai (Sunnundalu) -->
+        <div class="spotlight-panel" id="spotlight-sunnundalu" hidden>
+          <div class="spotlight-layout">
+            <div class="poha-center-image-wrapper">
+              <img src="Assets/products-img/sunnundalu.png" alt="Ulundhu Urundai" class="poha-center-img" loading="lazy" decoding="async" width="800" height="800">
+            </div>
+            <div class="spotlight-content">
+              <div class="spotlight-title-block">
+                <h3>Why Ulundhu Urundai?</h3>
+                <p>Experience the timeless nourishment of nutrient-dense black gram and pure ghee laddoos.</p>
+              </div>
+              <div class="benefit-cards-grid">
+                <article class="recipe-card" tabindex="0" role="button" aria-expanded="false" onclick="toggleRecipe(this)">
+                  <div class="recipe-card-header">
+                    <h3>Powerhouse of Protein &amp; Iron</h3>
+                    <p class="recipe-desc">Roasted whole urad dal (black gram) naturally builds muscle strength and stamina.</p>
+                    <div class="recipe-toggle">
+                      <span class="toggle-text">Learn More</span>
+                      <svg class="toggle-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </div>
+                  </div>
+                  <div class="recipe-details">
+                    <h4>Why It Matters</h4>
+                    <ul>
+                      <li>Exceptional plant-based protein content for active lifestyles.</li>
+                      <li>High iron and mineral density boosts overall blood health.</li>
+                      <li>Traditional wholesome energy snack for all age groups.</li>
+                    </ul>
+                  </div>
+                </article>
+
+                <article class="recipe-card" tabindex="0" role="button" aria-expanded="false" onclick="toggleRecipe(this)">
+                  <div class="recipe-card-header">
+                    <h3>Pure Cow Ghee &amp; Jaggery</h3>
+                    <p class="recipe-desc">Bound using aromatic country ghee and unrefined jaggery instead of refined white sugar.</p>
+                    <div class="recipe-toggle">
+                      <span class="toggle-text">Learn More</span>
+                      <svg class="toggle-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </div>
+                  </div>
+                  <div class="recipe-details">
+                    <h4>Why It Matters</h4>
+                    <ul>
+                      <li>Rich in healthy fats that aid joint health and digestion.</li>
+                      <li>Unrefined sweetness keeps energy levels stable without sugar crashes.</li>
+                      <li>Deeply authentic traditional South Indian flavor profile.</li>
+                    </ul>
+                  </div>
+                </article>
+
+                <article class="recipe-card" tabindex="0" role="button" aria-expanded="false" onclick="toggleRecipe(this)">
+                  <div class="recipe-card-header">
+                    <h3>Bone &amp; Joint Support</h3>
+                    <p class="recipe-desc">Urad dal is rich in calcium, magnesium, and phosphorus essential for skeletal strength.</p>
+                    <div class="recipe-toggle">
+                      <span class="toggle-text">Learn More</span>
+                      <svg class="toggle-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </div>
+                  </div>
+                  <div class="recipe-details">
+                    <h4>Why It Matters</h4>
+                    <ul>
+                      <li>Nourishes bone density naturally.</li>
+                      <li>Supports growing children and active adults alike.</li>
+                      <li>Wholesome traditional remedy for daily vitality.</li>
+                    </ul>
+                  </div>
+                </article>
+
+                <article class="recipe-card" tabindex="0" role="button" aria-expanded="false" onclick="toggleRecipe(this)">
+                  <div class="recipe-card-header">
+                    <h3>Zero Artificial Additives</h3>
+                    <p class="recipe-desc">Handcrafted in small batches with zero preservatives, artificial colors, or stabilizers.</p>
+                    <div class="recipe-toggle">
+                      <span class="toggle-text">Learn More</span>
+                      <svg class="toggle-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </div>
+                  </div>
+                  <div class="recipe-details">
+                    <h4>Why It Matters</h4>
+                    <ul>
+                      <li>Pure, honest ingredients just like grandma's kitchen.</li>
+                      <li>Retains maximum natural aroma and nutty flavor.</li>
+                      <li>Safe and wholesome sweet treat for the whole family.</li>
+                    </ul>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel 3: Idly Podi -->
+        <div class="spotlight-panel" id="spotlight-podi" hidden>
+          <div class="spotlight-layout">
+            <div class="poha-center-image-wrapper">
+              <img src="Assets/products-img/idly-podi.png" alt="Idly Podi" class="poha-center-img" loading="lazy" decoding="async" width="800" height="800">
+            </div>
+            <div class="spotlight-content">
+              <div class="spotlight-title-block">
+                <h3>Why Idly Podi?</h3>
+                <p>The ultimate aromatic lentil condiment roasted and stone-ground to perfection.</p>
+              </div>
+              <div class="benefit-cards-grid">
+                <article class="recipe-card" tabindex="0" role="button" aria-expanded="false" onclick="toggleRecipe(this)">
+                  <div class="recipe-card-header">
+                    <h3>Lentil-Rich Nutrition</h3>
+                    <p class="recipe-desc">Blended with nutrient-dense dals (toor and urad) to deliver a protein boost with every meal.</p>
+                    <div class="recipe-toggle">
+                      <span class="toggle-text">Learn More</span>
+                      <svg class="toggle-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </div>
+                  </div>
+                  <div class="recipe-details">
+                    <h4>Why It Matters</h4>
+                    <ul>
+                      <li>Packed with plant protein and essential dietary fiber.</li>
+                      <li>Complements soft idlis and dosas with balanced nutrition.</li>
+                      <li>Keeps you satiated and energized longer.</li>
+                    </ul>
+                  </div>
+                </article>
+
+                <article class="recipe-card" tabindex="0" role="button" aria-expanded="false" onclick="toggleRecipe(this)">
+                  <div class="recipe-card-header">
+                    <h3>Authentic Spice Blend</h3>
+                    <p class="recipe-desc">Infused with dry red chilies, black pepper, garlic, and aromatic curry leaves.</p>
+                    <div class="recipe-toggle">
+                      <span class="toggle-text">Learn More</span>
+                      <svg class="toggle-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </div>
+                  </div>
+                  <div class="recipe-details">
+                    <h4>Why It Matters</h4>
+                    <ul>
+                      <li>Natural spices stimulate healthy digestion and metabolism.</li>
+                      <li>Delivers a bold, aromatic kick to daily breakfasts.</li>
+                      <li>Zero synthetic flavor enhancers or artificial colors.</li>
+                    </ul>
+                  </div>
+                </article>
+
+                <article class="recipe-card" tabindex="0" role="button" aria-expanded="false" onclick="toggleRecipe(this)">
+                  <div class="recipe-card-header">
+                    <h3>Best Paired With Ghee</h3>
+                    <p class="recipe-desc">Mix generously with warm sesame oil or melted ghee for an unbeatable traditional experience.</p>
+                    <div class="recipe-toggle">
+                      <span class="toggle-text">Learn More</span>
+                      <svg class="toggle-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </div>
+                  </div>
+                  <div class="recipe-details">
+                    <h4>Why It Matters</h4>
+                    <ul>
+                      <li>Enhances the fat-soluble nutrient absorption of spices.</li>
+                      <li>Creates a luxurious, melt-in-the-mouth texture.</li>
+                      <li>The ultimate soul-food accompaniment for South Indian tiffins.</li>
+                    </ul>
+                  </div>
+                </article>
+
+                <article class="recipe-card" tabindex="0" role="button" aria-expanded="false" onclick="toggleRecipe(this)">
+                  <div class="recipe-card-header">
+                    <h3>Long-Lasting Pantry Staple</h3>
+                    <p class="recipe-desc">Dry roasted to perfection ensuring natural shelf stability without chemical preservatives.</p>
+                    <div class="recipe-toggle">
+                      <span class="toggle-text">Learn More</span>
+                      <svg class="toggle-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </div>
+                  </div>
+                  <div class="recipe-details">
+                    <h4>Why It Matters</h4>
+                    <ul>
+                      <li>Retains fresh fragrance and crunch over weeks of storage.</li>
+                      <li>Quick and effortless meal savior for busy mornings.</li>
+                      <li>Hygienically sealed in moisture-proof containers.</li>
+                    </ul>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel 4: Gongura Chutney -->
+        <div class="spotlight-panel" id="spotlight-gongura" hidden>
+          <div class="spotlight-layout">
+            <div class="poha-center-image-wrapper">
+              <img src="Assets/products-img/gongura-chutney.png" alt="Gongura Chutney" class="poha-center-img" loading="lazy" decoding="async" width="800" height="800">
+            </div>
+            <div class="spotlight-content">
+              <div class="spotlight-title-block">
+                <h3>Why Gongura Chutney?</h3>
+                <p>The iconic tangy sorrel leaf pickle slow-cooked with authentic spices and rich sesame oil.</p>
+              </div>
+              <div class="benefit-cards-grid">
+                <article class="recipe-card" tabindex="0" role="button" aria-expanded="false" onclick="toggleRecipe(this)">
+                  <div class="recipe-card-header">
+                    <h3>Rich in Antioxidants &amp; Iron</h3>
+                    <p class="recipe-desc">Gongura (sorrel leaves) is a nutritional powerhouse loaded with vital vitamins and minerals.</p>
+                    <div class="recipe-toggle">
+                      <span class="toggle-text">Learn More</span>
+                      <svg class="toggle-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </div>
+                  </div>
+                  <div class="recipe-details">
+                    <h4>Why It Matters</h4>
+                    <ul>
+                      <li>High concentrations of Vitamin C, iron, and folic acid.</li>
+                      <li>Supports healthy immunity and natural cellular renewal.</li>
+                      <li>Traditional medicinal greens celebrated across Andhra cuisine.</li>
+                    </ul>
+                  </div>
+                </article>
+
+                <article class="recipe-card" tabindex="0" role="button" aria-expanded="false" onclick="toggleRecipe(this)">
+                  <div class="recipe-card-header">
+                    <h3>Distinct Tangy Flavor</h3>
+                    <p class="recipe-desc">Provides a characteristic tartness that instantly awakens the palate and boosts appetite.</p>
+                    <div class="recipe-toggle">
+                      <span class="toggle-text">Learn More</span>
+                      <svg class="toggle-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </div>
+                  </div>
+                  <div class="recipe-details">
+                    <h4>Why It Matters</h4>
+                    <ul>
+                      <li>Pairs exquisitely with hot steamed rice and a dollop of ghee.</li>
+                      <li>Transforms simple everyday meals into a royal feast.</li>
+                      <li>Stimulates healthy digestion with its natural acidity.</li>
+                    </ul>
+                  </div>
+                </article>
+
+                <article class="recipe-card" tabindex="0" role="button" aria-expanded="false" onclick="toggleRecipe(this)">
+                  <div class="recipe-card-header">
+                    <h3>Slow-Cooked in Sesame Oil</h3>
+                    <p class="recipe-desc">Simmered patiently in pure cold-pressed sesame oil with traditional garlic and spices.</p>
+                    <div class="recipe-toggle">
+                      <span class="toggle-text">Learn More</span>
+                      <svg class="toggle-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </div>
+                  </div>
+                  <div class="recipe-details">
+                    <h4>Why It Matters</h4>
+                    <ul>
+                      <li>Natural preservative properties of sesame oil keep it fresh.</li>
+                      <li>Deep, rich, and robust homemade consistency.</li>
+                      <li>Zero artificial thickeners or chemical preservatives.</li>
+                    </ul>
+                  </div>
+                </article>
+
+                <article class="recipe-card" tabindex="0" role="button" aria-expanded="false" onclick="toggleRecipe(this)">
+                  <div class="recipe-card-header">
+                    <h3>Authentic Heritage Recipe</h3>
+                    <p class="recipe-desc">Crafted following generational culinary traditions from farm-fresh sorrel harvests.</p>
+                    <div class="recipe-toggle">
+                      <span class="toggle-text">Learn More</span>
+                      <svg class="toggle-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </div>
+                  </div>
+                  <div class="recipe-details">
+                    <h4>Why It Matters</h4>
+                    <ul>
+                      <li>Brings the genuine rustic taste of regional heritage home.</li>
+                      <li>Rigorously inspected for premium quality and hygiene.</li>
+                      <li>An indispensable accompaniment for true pickle connoisseurs.</li>
+                    </ul>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
     <!-- Featured Customer Reviews Section -->
-        <div class="container gsap-reveal" id="reviews" style="margin-top: 50px; margin-bottom: 20px;">
-            <div class="section-header" style="margin-bottom: 25px;">
-                <h2>Loved by Our Snackers</h2>
-                <p>Real reviews from verified tea-time enthusiasts.</p>
-                <div style="margin-top: 14px;">
-                    <a href="pages/review.html" class="btn btn-order" style="font-size: 0.8rem; padding: 10px 24px;">Leave a Review ⭐</a>
-                </div>
-            </div>
-
-            <div class="kb-reviews" id="kb-reviews" style="--per-view: 1;" aria-roledescription="carousel" aria-label="Customer reviews">
-                <div class="kb-reviews-viewport">
-                    <div class="kb-reviews-track" id="kb-reviews-track" aria-live="polite">
-                        <div class="kb-slide"><div class="kb-review-card kb-review-note">No reviews yet. Be the first to leave a review! ⭐</div></div>
-                    </div>
-                </div>
-                <div class="kb-reviews-controls" id="kb-reviews-controls" hidden>
-                    <button type="button" class="kb-arrow-box" id="kb-reviews-prev" aria-label="Previous review">&#8249;</button>
-                    <span class="kb-reviews-counter" id="kb-reviews-counter"></span>
-                    <button type="button" class="kb-arrow-box" id="kb-reviews-next" aria-label="Next review">&#8250;</button>
-                </div>
-            </div>
+    <section class="reviews-band gsap-reveal" id="reviews">
+      <div class="container">
+        <div class="section-header" style="margin-bottom: 28px;">
+          <span class="section-eyebrow">VERIFIED SNACKERS</span>
+          <h2>Loved by Our Snackers</h2>
+          <p>Real reviews from families and tea-time enthusiasts across India.</p>
+          <div style="margin-top: 16px;">
+            <a href="pages/review.html" class="btn btn-order" style="font-size: 0.82rem; padding: 10px 24px;">Leave a Review ⭐</a>
+          </div>
         </div>
+
+        <div class="kb-reviews" id="kb-reviews" style="--per-view: 1;" aria-roledescription="carousel" aria-label="Customer reviews">
+          <div class="kb-reviews-viewport">
+            <div class="kb-reviews-track" id="kb-reviews-track" aria-live="polite">
+              <div class="kb-slide"><div class="kb-review-card kb-review-note">No reviews yet. Be the first to leave a review! ⭐</div></div>
+            </div>
+          </div>
+          <div class="kb-reviews-controls" id="kb-reviews-controls" hidden>
+            <button type="button" class="kb-arrow-box" id="kb-reviews-prev" aria-label="Previous review">&#8249;</button>
+            <span class="kb-reviews-counter" id="kb-reviews-counter"></span>
+            <button type="button" class="kb-arrow-box" id="kb-reviews-next" aria-label="Next review">&#8250;</button>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <!-- Taste Test: YouTube Shorts -->
     <section id="taste-test" class="taste-test-section gsap-reveal">
       <div class="container">
         <div class="section-header" style="margin-bottom: 1.5rem;">
+          <span class="section-eyebrow">UNSCRIPTED REACTIONS</span>
           <h2>Taste Test</h2>
           <p>Total Taste Testers as of today: <strong>67</strong></p>
         </div>
@@ -196,453 +740,18 @@
       </div>
     </section>
 
-    <!-- Product 1: Poha Crunch -->
-    <section id="benefits" class="recipes-section gsap-reveal">
+    <!-- Final Conversion CTA Banner -->
+    <section class="cta-banner-section gsap-reveal">
       <div class="container">
-        <div class="section-header">
-          <h2>Why Poha Crunch?</h2>
-          <p>Discover why our traditional preparation elevates your everyday tea-time snacking.</p>
-        </div>
-
-        <div class="poha-center-image-wrapper">
-          <img src="Assets/products-img/poha-crunch.png" alt="Poha Crunch" class="poha-center-img gsap-parallax-img" loading="lazy" decoding="async" width="800" height="800">
-        </div>
-
-        <div class="carousel-container">
-          <button class="carousel-btn prev-btn" aria-label="Previous Benefit" onclick="scrollCarousel('benefitGrid1', -1)">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
-          </button>
-
-          <div class="recipe-grid" id="benefitGrid1">
-            <article class="recipe-card" tabindex="0" role="button" aria-expanded="false" onclick="toggleRecipe(this)">
-              <div class="recipe-card-header">
-                <h3>100% Veg & Plant-Based</h3>
-                <p class="recipe-desc">Crafted completely free from dairy and animal fats, keeping your snack clean and natural.</p>
-                <div class="recipe-toggle">
-                  <span class="toggle-text">Learn More</span>
-                  <svg class="toggle-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
-                </div>
-              </div>
-              <div class="recipe-details">
-                <h4>Why It Matters</h4>
-                <ul>
-                  <li>Zero animal fats or hidden milk solids.</li>
-                  <li>Ethically prepared with wholesome plant ingredients.</li>
-                  <li>Light on the stomach for guilt-free daily munching.</li>
-                </ul>
-              </div>
-            </article>
-
-            <article class="recipe-card" tabindex="0" role="button" aria-expanded="false" onclick="toggleRecipe(this)">
-              <div class="recipe-card-header">
-                <h3>Light & Easily Digestible</h3>
-                <p class="recipe-desc">Flattened rice is naturally gentle on digestion compared to heavy fried market snacks.</p>
-                <div class="recipe-toggle">
-                  <span class="toggle-text">Learn More</span>
-                  <svg class="toggle-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
-                </div>
-              </div>
-              <div class="recipe-details">
-                <h4>Why It Matters</h4>
-                <ul>
-                  <li>Quickly metabolizes to provide sustained energy.</li>
-                  <li>Low gluten profile compared to heavy wheat savouries.</li>
-                  <li>Zero bloating after a satisfying tea-time session.</li>
-                </ul>
-              </div>
-            </article>
-
-            <article class="recipe-card" tabindex="0" role="button" aria-expanded="false" onclick="toggleRecipe(this)">
-              <div class="recipe-card-header">
-                <h3>Zero Artificial Preservatives</h3>
-                <p class="recipe-desc">Prepared in small kitchen batches, avoiding chemical additives and artificial enhancers.</p>
-                <div class="recipe-toggle">
-                  <span class="toggle-text">Learn More</span>
-                  <svg class="toggle-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
-                </div>
-              </div>
-              <div class="recipe-details">
-                <h4>Why It Matters</h4>
-                <ul>
-                  <li>Authentic homemade taste without shelf-life chemicals.</li>
-                  <li>Seasoned with real, traditional culinary spices.</li>
-                  <li>Fresh batches prepared with rigorous hygiene.</li>
-                </ul>
-              </div>
-            </article>
-
-            <article class="recipe-card" tabindex="0" role="button" aria-expanded="false" onclick="toggleRecipe(this)">
-              <div class="recipe-card-header">
-                <h3>Rich in Iron & Minerals</h3>
-                <p class="recipe-desc">Poha is a wholesome natural source of essential iron, supporting vitality and wellness.</p>
-                <div class="recipe-toggle">
-                  <span class="toggle-text">Learn More</span>
-                  <svg class="toggle-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
-                </div>
-              </div>
-              <div class="recipe-details">
-                <h4>Why It Matters</h4>
-                <ul>
-                  <li>Helps maintain daily iron balance.</li>
-                  <li>Good source of healthy complex carbohydrates.</li>
-                  <li>Nutritious snack option for the whole family.</li>
-                </ul>
-              </div>
-            </article>
+        <div class="cta-banner-card">
+          <div class="cta-banner-copy">
+            <span class="cta-banner-eyebrow">READY FOR REAL CRUNCH?</span>
+            <h2>Order Freshly Prepared Snacks Straight from Our Kitchen</h2>
+            <p>Build your custom box in seconds, save your delivery profile, and pay effortlessly via UPI.</p>
           </div>
-
-          <button class="carousel-btn next-btn" aria-label="Next Benefit" onclick="scrollCarousel('benefitGrid1', 1)">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- Product 2: Ulundhu Urundai (Sunnundalu) -->
-    <section id="ulundhu-urundai" class="recipes-section gsap-reveal">
-      <div class="container">
-        <div class="section-header">
-          <h2>Why Ulundhu Urundai?</h2>
-          <p>Experience the timeless nourishment of nutrient-dense black gram and pure ghee laddoos.</p>
-        </div>
-
-        <div class="poha-center-image-wrapper">
-          <img src="Assets/products-img/sunnundalu.png" alt="Ulundhu Urundai" class="poha-center-img gsap-parallax-img" loading="lazy" decoding="async" width="800" height="800">
-        </div>
-
-        <div class="carousel-container">
-          <button class="carousel-btn prev-btn" aria-label="Previous Benefit" onclick="scrollCarousel('benefitGrid2', -1)">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
-          </button>
-
-          <div class="recipe-grid" id="benefitGrid2">
-            <article class="recipe-card" tabindex="0" role="button" aria-expanded="false" onclick="toggleRecipe(this)">
-              <div class="recipe-card-header">
-                <h3>Powerhouse of Protein & Iron</h3>
-                <p class="recipe-desc">Roasted whole urad dal (black gram) naturally builds muscle strength and stamina.</p>
-                <div class="recipe-toggle">
-                  <span class="toggle-text">Learn More</span>
-                  <svg class="toggle-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
-                </div>
-              </div>
-              <div class="recipe-details">
-                <h4>Why It Matters</h4>
-                <ul>
-                  <li>Exceptional plant-based protein content for active lifestyles.</li>
-                  <li>High iron and mineral density boosts overall blood health.</li>
-                  <li>Traditional wholesome energy snack for all age groups.</li>
-                </ul>
-              </div>
-            </article>
-
-            <article class="recipe-card" tabindex="0" role="button" aria-expanded="false" onclick="toggleRecipe(this)">
-              <div class="recipe-card-header">
-                <h3>Pure Cow Ghee & Jaggery</h3>
-                <p class="recipe-desc">Bound using aromatic country ghee and unrefined jaggery instead of refined white sugar.</p>
-                <div class="recipe-toggle">
-                  <span class="toggle-text">Learn More</span>
-                  <svg class="toggle-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
-                </div>
-              </div>
-              <div class="recipe-details">
-                <h4>Why It Matters</h4>
-                <ul>
-                  <li>Rich in healthy fats that aid joint health and digestion.</li>
-                  <li>Unrefined sweetness keeps energy levels stable without sugar crashes.</li>
-                  <li>Deeply authentic traditional South Indian flavor profile.</li>
-                </ul>
-              </div>
-            </article>
-
-            <article class="recipe-card" tabindex="0" role="button" aria-expanded="false" onclick="toggleRecipe(this)">
-              <div class="recipe-card-header">
-                <h3>Bone & Joint Support</h3>
-                <p class="recipe-desc">Urad dal is rich in calcium, magnesium, and phosphorus essential for skeletal strength.</p>
-                <div class="recipe-toggle">
-                  <span class="toggle-text">Learn More</span>
-                  <svg class="toggle-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
-                </div>
-              </div>
-              <div class="recipe-details">
-                <h4>Why It Matters</h4>
-                <ul>
-                  <li>Nourishes bone density naturally.</li>
-                  <li>Supports growing children and active adults alike.</li>
-                  <li>Wholesome traditional remedy for daily vitality.</li>
-                </ul>
-              </div>
-            </article>
-
-            <article class="recipe-card" tabindex="0" role="button" aria-expanded="false" onclick="toggleRecipe(this)">
-              <div class="recipe-card-header">
-                <h3>Zero Artificial Additives</h3>
-                <p class="recipe-desc">Handcrafted in small batches with zero preservatives, artificial colors, or stabilizers.</p>
-                <div class="recipe-toggle">
-                  <span class="toggle-text">Learn More</span>
-                  <svg class="toggle-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
-                </div>
-              </div>
-              <div class="recipe-details">
-                <h4>Why It Matters</h4>
-                <ul>
-                  <li>Pure, honest ingredients just like grandma's kitchen.</li>
-                  <li>Retains maximum natural aroma and nutty flavor.</li>
-                  <li>Safe and wholesome sweet treat for the whole family.</li>
-                </ul>
-              </div>
-            </article>
-          </div>
-
-          <button class="carousel-btn next-btn" aria-label="Next Benefit" onclick="scrollCarousel('benefitGrid2', 1)">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- Product 3: Idly Podi -->
-    <section id="idly-podi" class="recipes-section gsap-reveal">
-      <div class="container">
-        <div class="section-header">
-          <h2>Why Idly Podi?</h2>
-          <p>The ultimate aromatic lentil condiment roasted and stone-ground to perfection.</p>
-        </div>
-
-        <div class="poha-center-image-wrapper">
-          <img src="Assets/products-img/idly-podi.png" alt="Idly Podi" class="poha-center-img gsap-parallax-img" loading="lazy" decoding="async" width="800" height="800">
-        </div>
-
-        <div class="carousel-container">
-          <button class="carousel-btn prev-btn" aria-label="Previous Benefit" onclick="scrollCarousel('benefitGrid3', -1)">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
-          </button>
-
-          <div class="recipe-grid" id="benefitGrid3">
-            <article class="recipe-card" tabindex="0" role="button" aria-expanded="false" onclick="toggleRecipe(this)">
-              <div class="recipe-card-header">
-                <h3>Lentil-Rich Nutrition</h3>
-                <p class="recipe-desc"> Blended with nutrient-dense dals (toor and urad) to deliver a protein boost with every meal.</p>
-                <div class="recipe-toggle">
-                  <span class="toggle-text">Learn More</span>
-                  <svg class="toggle-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
-                </div>
-              </div>
-              <div class="recipe-details">
-                <h4>Why It Matters</h4>
-                <ul>
-                  <li>Packed with plant protein and essential dietary fiber.</li>
-                  <li>Complements soft idlis and dosas with balanced nutrition.</li>
-                  <li>Keeps you satiated and energized longer.</li>
-                </ul>
-              </div>
-            </article>
-
-            <article class="recipe-card" tabindex="0" role="button" aria-expanded="false" onclick="toggleRecipe(this)">
-              <div class="recipe-card-header">
-                <h3>Authentic Spice Blend</h3>
-                <p class="recipe-desc">Infused with dry red chilies, black pepper, garlic, and aromatic curry leaves.</p>
-                <div class="recipe-toggle">
-                  <span class="toggle-text">Learn More</span>
-                  <svg class="toggle-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
-                </div>
-              </div>
-              <div class="recipe-details">
-                <h4>Why It Matters</h4>
-                <ul>
-                  <li>Natural spices stimulate healthy digestion and metabolism.</li>
-                  <li>Delivers a bold, aromatic kick to daily breakfasts.</li>
-                  <li>Zero synthetic flavor enhancers or artificial colors.</li>
-                </ul>
-              </div>
-            </article>
-
-            <article class="recipe-card" tabindex="0" role="button" aria-expanded="false" onclick="toggleRecipe(this)">
-              <div class="recipe-card-header">
-                <h3>Best Paired With Ghee</h3>
-                <p class="recipe-desc">Mix generously with warm sesame oil or melted ghee for an unbeatable traditional experience.</p>
-                <div class="recipe-toggle">
-                  <span class="toggle-text">Learn More</span>
-                  <svg class="toggle-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
-                </div>
-              </div>
-              <div class="recipe-details">
-                <h4>Why It Matters</h4>
-                <ul>
-                  <li>Enhances the fat-soluble nutrient absorption of spices.</li>
-                  <li>Creates a luxurious, melt-in-the-mouth texture.</li>
-                  <li>The ultimate soul-food accompaniment for South Indian tiffins.</li>
-                </ul>
-              </div>
-            </article>
-
-            <article class="recipe-card" tabindex="0" role="button" aria-expanded="false" onclick="toggleRecipe(this)">
-              <div class="recipe-card-header">
-                <h3>Long-Lasting Pantry Staple</h3>
-                <p class="recipe-desc">Dry roasted to perfection ensuring natural shelf stability without chemical preservatives.</p>
-                <div class="recipe-toggle">
-                  <span class="toggle-text">Learn More</span>
-                  <svg class="toggle-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
-                </div>
-              </div>
-              <div class="recipe-details">
-                <h4>Why It Matters</h4>
-                <ul>
-                  <li>Retains fresh fragrance and crunch over weeks of storage.</li>
-                  <li>Quick and effortless meal savior for busy mornings.</li>
-                  <li>Hygienically sealed in moisture-proof containers.</li>
-                </ul>
-              </div>
-            </article>
-          </div>
-
-          <button class="carousel-btn next-btn" aria-label="Next Benefit" onclick="scrollCarousel('benefitGrid3', 1)">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- Product 4: Gongura Chutney -->
-    <section id="gongura-chutney" class="recipes-section gsap-reveal">
-      <div class="container">
-        <div class="section-header">
-          <h2>Why Gongura Chutney?</h2>
-          <p>The iconic tangy sorrel leaf pickle slow-cooked with authentic spices and rich sesame oil.</p>
-        </div>
-
-        <div class="poha-center-image-wrapper">
-          <img src="Assets/products-img/gongura-chutney.png" alt="Gongura Chutney" class="poha-center-img gsap-parallax-img" loading="lazy" decoding="async" width="800" height="800">
-        </div>
-
-        <div class="carousel-container">
-          <button class="carousel-btn prev-btn" aria-label="Previous Benefit" onclick="scrollCarousel('benefitGrid4', -1)">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
-          </button>
-
-          <div class="recipe-grid" id="benefitGrid4">
-            <article class="recipe-card" tabindex="0" role="button" aria-expanded="false" onclick="toggleRecipe(this)">
-              <div class="recipe-card-header">
-                <h3>Rich in Antioxidants & Iron</h3>
-                <p class="recipe-desc">Gongura (sorrel leaves) is a nutritional powerhouse loaded with vital vitamins and minerals.</p>
-                <div class="recipe-toggle">
-                  <span class="toggle-text">Learn More</span>
-                  <svg class="toggle-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
-                </div>
-              </div>
-              <div class="recipe-details">
-                <h4>Why It Matters</h4>
-                <ul>
-                  <li>High concentrations of Vitamin C, iron, and folic acid.</li>
-                  <li>Supports healthy immunity and natural cellular renewal.</li>
-                  <li>Traditional medicinal greens celebrated across Andhra cuisine.</li>
-                </ul>
-              </div>
-            </article>
-
-            <article class="recipe-card" tabindex="0" role="button" aria-expanded="false" onclick="toggleRecipe(this)">
-              <div class="recipe-card-header">
-                <h3>Distinct Tangy Flavor</h3>
-                <p class="recipe-desc">Provides a characteristic tartness that instantly awakens the palate and boosts appetite.</p>
-                <div class="recipe-toggle">
-                  <span class="toggle-text">Learn More</span>
-                  <svg class="toggle-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
-                </div>
-              </div>
-              <div class="recipe-details">
-                <h4>Why It Matters</h4>
-                <ul>
-                  <li>Pairs exquisitely with hot steamed rice and a dollop of ghee.</li>
-                  <li>Transforms simple everyday meals into a royal feast.</li>
-                  <li>Stimulates healthy digestion with its natural acidity.</li>
-                </ul>
-              </div>
-            </article>
-
-            <article class="recipe-card" tabindex="0" role="button" aria-expanded="false" onclick="toggleRecipe(this)">
-              <div class="recipe-card-header">
-                <h3>Slow-Cooked in Sesame Oil</h3>
-                <p class="recipe-desc">Simmered patiently in pure cold-pressed sesame oil with traditional garlic and spices.</p>
-                <div class="recipe-toggle">
-                  <span class="toggle-text">Learn More</span>
-                  <svg class="toggle-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
-                </div>
-              </div>
-              <div class="recipe-details">
-                <h4>Why It Matters</h4>
-                <ul>
-                  <li>Natural preservative properties of sesame oil keep it fresh.</li>
-                  <li>Deep, rich, and robust homemade consistency.</li>
-                  <li>Zero artificial thickeners or chemical preservatives.</li>
-                </ul>
-              </div>
-            </article>
-
-            <article class="recipe-card" tabindex="0" role="button" aria-expanded="false" onclick="toggleRecipe(this)">
-              <div class="recipe-card-header">
-                <h3>Authentic Heritage Recipe</h3>
-                <p class="recipe-desc">Crafted following generational culinary traditions from farm-fresh sorrel harvests.</p>
-                <div class="recipe-toggle">
-                  <span class="toggle-text">Learn More</span>
-                  <svg class="toggle-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
-                </div>
-              </div>
-              <div class="recipe-details">
-                <h4>Why It Matters</h4>
-                <ul>
-                  <li>Brings the genuine rustic taste of regional heritage home.</li>
-                  <li>Rigorously inspected for premium quality and hygiene.</li>
-                  <li>An indispensable accompaniment for true pickle connoisseurs.</li>
-                </ul>
-              </div>
-            </article>
-          </div>
-
-          <button class="carousel-btn next-btn" aria-label="Next Benefit" onclick="scrollCarousel('benefitGrid4', 1)">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- Featured Snack Lineup -->
-    <section id="featured-snacks" class="snacks-showcase-section gsap-reveal">
-      <div class="container">
-        <div class="section-header">
-          <h2>The Signature Lineup</h2>
-          <p>Roasted to golden perfection in small batches with traditional spices.</p>
-        </div>
-
-        <div class="snack-cards-grid">
-          <!-- Snack Item 1 -->
-          <div class="snack-card">
-            <div class="snack-info">
-              <div class="snack-card-top">
-                <h3>Classic Poha Crunch</h3>
-                <div class="snack-badge">Best Seller</div>
-              </div>
-              <p class="snack-weight">Available in 50g, 250g & 500g</p>
-              <p class="snack-desc">Light, crispy flattened rice tossed with peanuts, roasted channa, curry leaves, and mild aromatic spices.</p>
-            </div>
-            <div class="snack-footer">
-              <span class="snack-price">From ₹25</span>
-              <a href="pages/order.html" class="snack-order-link">Order Pack &rarr;</a>
-            </div>
-          </div>
-
-          <!-- Snack Item 2 -->
-          <div class="snack-card">
-            <div class="snack-info">
-              <div class="snack-card-top">
-                <h3>Custom Bulk Orders</h3>
-                <div class="snack-badge" style="background: linear-gradient(135deg, #EA580C, #D97706); color: #FFFFFF; font-weight: 800; border: none; box-shadow: 0 4px 12px rgba(234, 88, 12, 0.3);">Pure Tradition</div>
-              </div>
-              <p class="snack-weight">Freshly Packed by Kg</p>
-              <p class="snack-desc">Perfect for family gatherings, festive gifting, or tea-time stock-ups straight from our kitchen batches.</p>
-            </div>
-            <div class="snack-footer">
-              <span class="snack-price">Custom Weight</span>
-              <a href="https://wa.me/919884049021?text=Hi!%20I%20would%20like%20to%20enquire%20about%20Custom%20Bulk%20Orders." target="_blank" rel="noopener" class="snack-order-link">Enquire &rarr;</a>
-            </div>
+          <div class="cta-banner-actions">
+            <a href="pages/order.html" class="kbh-btn kbh-btn-gold">Order Fresh Now &rarr;</a>
+            <a href="https://wa.me/919884049021?text=Hello%20KB%20Savouries%2C%20I%20would%20like%20to%20place%20an%20order!" target="_blank" rel="noopener" class="cta-wa-btn">Chat on WhatsApp</a>
           </div>
         </div>
       </div>
@@ -698,8 +807,8 @@
       <div class="modal-body">
         <p>To preserve the authentic taste and ensure these treats last until their expiration date, please follow these guidelines:</p>
         <ul>
-          <li>📦 <strong>Poha Crunch & Sunnundalu (Ulundu Urundai):</strong> Store in an airtight container in a cool, dry place. Keep away from moisture.</li>
-          <li>🌶️ <strong>Idly Podi & Gongura Chutney:</strong> Store in a cool place. <em>Note: We highly recommend refrigerating the Gongura Chutney after opening and always using a clean, dry spoon to prevent spoilage.</em></li>
+          <li>📦 <strong>Poha Crunch &amp; Sunnundalu (Ulundu Urundai):</strong> Store in an airtight container in a cool, dry place. Keep away from moisture.</li>
+          <li>🌶️ <strong>Idly Podi &amp; Gongura Chutney:</strong> Store in a cool place. <em>Note: We highly recommend refrigerating the Gongura Chutney after opening and always using a clean, dry spoon to prevent spoilage.</em></li>
         </ul>
       </div>
       <div class="modal-footer">
@@ -709,10 +818,10 @@
   </div>
 
   <!-- Floating WhatsApp Button -->
-  <a href="https://wa.me/919884049021?text=Hello%20KB%20Savouries%2C%20I%20have%20an%20enquiry!" 
-     class="whatsapp-float" 
-     target="_blank" 
-     rel="noopener noreferrer" 
+  <a href="https://wa.me/919884049021?text=Hello%20KB%20Savouries%2C%20I%20have%20an%20enquiry!"
+     class="whatsapp-float"
+     target="_blank"
+     rel="noopener noreferrer"
      aria-label="Chat with us on WhatsApp">
       <svg viewBox="0 0 32 32" class="whatsapp-icon" fill="currentColor">
         <path d="M16.02 3.25c-7.04 0-12.77 5.73-12.77 12.77 0 2.25.59 4.41 1.71 6.32L3.5 28.7l6.56-1.72c1.84 1 3.96 1.53 6.13 1.53 7.04 0 12.77-5.73 12.77-12.77S23.06 3.25 16.02 3.25zm0 23.36c-1.9 0-3.76-.51-5.38-1.48l-.39-.23-4.14 1.09 1.11-4.03-.25-.41c-1.05-1.68-1.6-3.63-1.6-5.63 0-5.91 4.81-10.72 10.74-10.72 5.92 0 10.73 4.81 10.73 10.72s-4.81 10.72-10.72 10.72zm5.88-8.04c-.32-.16-1.89-.93-2.19-1.04-.29-.11-.5-.16-.71.16-.21.32-.82 1.04-1.01 1.25-.19.21-.38.24-.7.08-.32-.16-1.35-.5-2.58-1.59-.95-.85-1.59-1.9-1.78-2.22-.19-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.19.21-.32.32-.53.11-.21.06-.4-.03-.56-.08-.16-.71-1.72-.98-2.35-.26-.62-.53-.53-.71-.54l-.61-.01c-.21 0-.56.08-.85.39-.29.32-1.12 1.09-1.12 2.66 0 1.57 1.14 3.09 1.3 3.3.16.21 2.24 3.42 5.43 4.8 3.19 1.38 3.19.92 3.76.86.57-.06 1.89-.77 2.16-1.52.27-.75.27-1.39.19-1.52-.08-.13-.29-.21-.61-.37z"/>
@@ -725,7 +834,7 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 
-  <script src="app.js"></script>
+  <script src="app.js?v=3.0"></script>
   <script src="experience.js"></script>
   <script src="js/youtube-shorts.js"></script>
   <script type="module">
@@ -758,7 +867,6 @@ const FETCH_TIMEOUT_MS = 10000;
 const firebaseApp = initializeApp(firebaseConfig);
 const db = getFirestore(firebaseApp);
 
-// ---------- Data ----------
 async function fetchReviews() {
     try {
         const q = query(
@@ -779,7 +887,6 @@ async function fetchReviews() {
     }
 }
 
-// ---------- DOM helpers ----------
 function el(tag, className, text) {
     const node = document.createElement(tag);
     if (className) node.className = className;
@@ -825,7 +932,6 @@ function buildNoteCard(message) {
     return el("div", "kb-review-card kb-review-note", message);
 }
 
-// ---------- Slideshow ----------
 function initSlideshow(root, track, controls, prevBtn, nextBtn, counter, slideCount) {
     const perViewQueries = [
         { mq: window.matchMedia("(min-width: 960px)"), n: 3 },
@@ -897,9 +1003,7 @@ function initSlideshow(root, track, controls, prevBtn, nextBtn, counter, slideCo
     startAutoplay();
 }
 
-// ---------- Boot ----------
 async function renderReviews() {
-    console.log("[reviews] module loaded, fetching…");
     const root = document.getElementById("kb-reviews");
     const track = document.getElementById("kb-reviews-track");
     const controls = document.getElementById("kb-reviews-controls");
@@ -917,8 +1021,6 @@ async function renderReviews() {
         root.style.setProperty("--per-view", "1");
         return;
     }
-
-    console.log(`[reviews] Firestore returned ${reviews.length} review(s)`, reviews);
 
     if (reviews.length === 0) {
         track.replaceChildren(buildSlide(buildNoteCard("No reviews yet. Be the first to leave a review! ⭐")));
@@ -942,5 +1044,5 @@ renderReviews().catch((err) => {
     if (root) root.style.setProperty("--per-view", "1");
 });
   </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a5dcf4495a56ac6d',t:'MTc5NTIzNTM3NQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a5dcf4495a56ac6d',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</body>
 </html>
