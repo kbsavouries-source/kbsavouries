@@ -44,14 +44,17 @@
     <!-- Main Workspace -->
     <main>
         <header>
-            <h1 id="page-title">Sales Analysis & Journal Generator</h1>
+            <h1 id="page-title">Sales Analysis</h1>
             <span id="current-date" class="date-display"></span>
         </header>
 
         <div class="content-area">
-            <!-- A. File Upload Dropzone -->
+            <!-- Upload Section -->
             <section class="card upload-section" id="uploadSection">
-                <h2>Upload Sales Report</h2>
+                <div class="upload-header">
+                    <h2>Upload Sales Report</h2>
+                    <span class="upload-hint">Accepts .csv, .xls, .xlsx</span>
+                </div>
                 <div class="dropzone" id="dropzone">
                     <input type="file" id="fileInput" accept=".csv,.xls,.xlsx" hidden>
                     <div class="dropzone-content" id="dropzoneContent">
@@ -61,7 +64,7 @@
                             <line x1="12" y1="3" x2="12" y2="15"/>
                         </svg>
                         <h3>Drag & Drop Sales Report</h3>
-                        <p>Or click to browse. Accepts <strong>.csv</strong>, <strong>.xls</strong>, <strong>.xlsx</strong></p>
+                        <p>Or click to browse</p>
                         <button class="btn btn-primary" id="browseBtn" type="button">Choose File</button>
                     </div>
                     <div class="dropzone-loaded" id="dropzoneLoaded" hidden>
@@ -75,71 +78,12 @@
                                 <span class="file-meta" id="fileMeta">-</span>
                             </div>
                         </div>
-                        <button class="btn btn-outline" id="clearFileBtn" type="button">Remove File</button>
-                    </div>
-                </div>
-
-                <!-- Status Summary -->
-                <div class="status-summary" id="statusSummary" hidden>
-                    <div class="status-grid">
-                        <div class="status-item">
-                            <span class="status-label">Rows Parsed</span>
-                            <span class="status-value" id="rowsParsed">-</span>
-                        </div>
-                        <div class="status-item">
-                            <span class="status-label">Date Span</span>
-                            <span class="status-value" id="dateSpan">-</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Data Source Sync Panel -->
-                <div class="sync-panel" id="syncPanel">
-                    <div class="sync-header">
-                        <h3>Data Sources & Sync</h3>
-                        <span class="sync-status" id="syncStatus"></span>
-                    </div>
-                    <div class="sync-actions">
-                        <button class="btn btn-primary sync-btn" id="importSalesRegisterBtn" type="button">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:18px;height:18px">
-                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-                                <polyline points="17 8 12 3 7 8"/>
-                                <line x1="12" y1="3" x2="12" y2="15"/>
-                            </svg>
-                            <span>Import from Sales Register</span>
-                        </button>
-                        <button class="btn btn-outline sync-btn" id="mergeXlsBtn" type="button">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:18px;height:18px">
-                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-                                <polyline points="14 2 14 8 20 8"/>
-                                <line x1="12" y1="18" x2="12" y2="12"/>
-                                <line x1="9" y1="15" x2="15" y2="15"/>
-                            </svg>
-                            <span>Merge Additional XLS/CSV</span>
-                            <input type="file" id="mergeFileInput" accept=".csv,.xls,.xlsx" hidden>
-                        </button>
-                        <button class="btn btn-outline sync-btn" id="clearAllDataBtn" type="button">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:18px;height:18px">
-                                <polyline points="3 6 5 6 21 6"/>
-                                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
-                            </svg>
-                            <span>Clear All Data</span>
-                        </button>
-                    </div>
-                    <div class="sync-info" id="syncInfo" hidden>
-                        <div class="sync-source">
-                            <span class="source-badge">Sales Register</span>
-                            <span class="source-detail" id="srDetail">Last synced: <span id="srLastSync">Never</span></span>
-                        </div>
-                        <div class="sync-source">
-                            <span class="source-badge">Merged Files</span>
-                            <span class="source-detail" id="mfDetail">Files merged: <span id="mfCount">0</span></span>
-                        </div>
+                        <button class="btn btn-outline btn-sm" id="clearFileBtn" type="button">Remove</button>
                     </div>
                 </div>
             </section>
 
-            <!-- Configuration Control Bar -->
+            <!-- Configuration Controls -->
             <section class="card controls-section" id="controlsSection" hidden>
                 <h2>Filters & Cost Configuration</h2>
                 <div class="controls-grid">
@@ -153,11 +97,11 @@
 
                     <!-- Date Range Filters -->
                     <div class="control-group">
-                        <label for="fromDate">From Date (DD-MM-YYYY)</label>
+                        <label for="fromDate">From Date</label>
                         <input type="text" id="fromDate" class="form-input date-input" placeholder="DD-MM-YYYY" readonly>
                     </div>
                     <div class="control-group">
-                        <label for="toDate">To Date (DD-MM-YYYY)</label>
+                        <label for="toDate">To Date</label>
                         <input type="text" id="toDate" class="form-input date-input" placeholder="DD-MM-YYYY" readonly>
                     </div>
 
@@ -171,8 +115,8 @@
                     <div class="control-group packing-mode-group">
                         <label>Packing Cost Mode</label>
                         <div class="mode-toggle">
-                            <button type="button" class="mode-btn active" data-mode="per-packet" id="perPacketMode">Per-Packet Rate</button>
-                            <button type="button" class="mode-btn" data-mode="lump-sum" id="lumpSumMode">Fixed Lump Sum</button>
+                            <button type="button" class="mode-btn active" data-mode="per-packet" id="perPacketMode">Per Packet</button>
+                            <button type="button" class="mode-btn" data-mode="lump-sum" id="lumpSumMode">Lump Sum</button>
                         </div>
                     </div>
                     <div class="control-group">
@@ -183,23 +127,24 @@
 
                     <!-- Unitless SKU Badge -->
                     <div class="control-group unitless-badge" id="unitlessBadge" hidden>
-                        <span class="badge badge-warning">Unitless SKU — switched to per-piece cost mode</span>
+                        <span class="badge badge-warning">Unitless SKU — per-piece cost mode</span>
                     </div>
                 </div>
             </section>
 
-            <!-- B. Net Profit Summary Table -->
+            <!-- Net Profit Summary -->
             <section class="card summary-section" id="summarySection" hidden>
-                <h2>Net Profit Summary</h2>
+                <div class="summary-header">
+                    <h2>Net Profit Summary</h2>
+                    <div class="summary-period" id="summaryPeriod">-</div>
+                </div>
                 <div class="table-wrapper">
                     <table class="summary-table" id="summaryTable">
                         <thead>
                             <tr>
-                                <th>From Date</th>
-                                <th>To Date</th>
                                 <th>Total Qty Sold</th>
                                 <th>Cost per Gram</th>
-                                <th>Total RM Cost</th>
+                                <th>RM Cost</th>
                                 <th>Packing Cost</th>
                                 <th>Total Cost</th>
                                 <th>Total Sale</th>
@@ -208,8 +153,6 @@
                         </thead>
                         <tbody>
                             <tr id="summaryRow">
-                                <td id="cellFromDate">-</td>
-                                <td id="cellToDate">-</td>
                                 <td id="cellTotalQty">-</td>
                                 <td id="cellCostPerGram">-</td>
                                 <td id="cellTotalRMCost">-</td>
@@ -222,7 +165,6 @@
                     </table>
                 </div>
                 <div class="payment-breakdown" id="paymentBreakdown" hidden>
-                    <h3>Payment Method Breakdown</h3>
                     <div class="breakdown-grid">
                         <div class="breakdown-item">
                             <span class="breakdown-label">Cash Sales</span>
@@ -240,16 +182,16 @@
                 </div>
             </section>
 
-            <!-- C. Auto-Populated Journal Vouchers -->
+            <!-- Journal Vouchers -->
             <section class="card journal-section" id="journalSection" hidden>
                 <div class="journal-header">
-                    <h2>Double-Entry Journal Vouchers</h2>
+                    <h2>Journal Vouchers</h2>
                     <div class="journal-toggle">
                         <label class="toggle-switch">
                             <input type="checkbox" id="splitPaymentsToggle">
                             <span class="toggle-slider"></span>
                         </label>
-                        <span>Split Cash / UPI Debits</span>
+                        <span>Split Cash / UPI</span>
                     </div>
                 </div>
 
@@ -257,13 +199,6 @@
                 <article class="journal-entry" id="entryCOGS">
                     <header class="entry-header">
                         <h3>Entry 1: Cost of Goods Sold (COGS)</h3>
-                        <button class="btn btn-sm btn-copy" data-target="entryCOGS" type="button" aria-label="Copy COGS entry">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
-                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
-                            </svg>
-                            Copy
-                        </button>
                     </header>
                     <div class="entry-content">
                         <table class="journal-table">
@@ -287,7 +222,7 @@
                                 </tr>
                             </tbody>
                         </table>
-                        <p class="entry-narration" id="cogsNarration">(Total Cost for the period - [DD-MM-YYYY] to [DD-MM-YYYY])</p>
+                        <p class="entry-narration" id="cogsNarration">(Total Cost for the period)</p>
                     </div>
                 </article>
 
@@ -295,13 +230,6 @@
                 <article class="journal-entry" id="entryRevenue">
                     <header class="entry-header">
                         <h3>Entry 2: Sales Revenue</h3>
-                        <button class="btn btn-sm btn-copy" data-target="entryRevenue" type="button" aria-label="Copy Revenue entry">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
-                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
-                            </svg>
-                            Copy
-                        </button>
                     </header>
                     <div class="entry-content">
                         <!-- Combined View (Default) -->
@@ -327,7 +255,7 @@
                                     </tr>
                                 </tbody>
                             </table>
-                            <p class="entry-narration" id="revCombinedNarration">(Total Revenue for the period - [DD-MM-YYYY] to [DD-MM-YYYY])</p>
+                            <p class="entry-narration" id="revCombinedNarration">(Total Revenue for the period)</p>
                         </div>
 
                         <!-- Split View (When Toggled) -->
@@ -358,54 +286,28 @@
                                     </tr>
                                 </tbody>
                             </table>
-                            <p class="entry-narration" id="revSplitNarration">(Total Revenue for the period - [DD-MM-YYYY] to [DD-MM-YYYY])</p>
+                            <p class="entry-narration" id="revSplitNarration">(Total Revenue for the period)</p>
                         </div>
                     </div>
                 </article>
             </section>
 
-            <!-- D. Sales Analysis & Insights -->
-            <section class="card analysis-section" id="analysisSection" hidden>
-                <div class="analysis-header">
-                    <h2>Sales Analysis & Insights</h2>
-                    <span class="analysis-subtitle">Data-driven signals for smarter decisions</span>
-                </div>
-
-                <!-- Key Insights Strip -->
-                <div class="insights-strip" id="insightsStrip">
+            <!-- Sales Insights -->
+            <section class="card insights-section" id="insightsSection" hidden>
+                <h2>Key Insights</h2>
+                <div class="insights-grid" id="insightsGrid">
                     <!-- Populated dynamically -->
                 </div>
+            </section>
 
-                <!-- Product Performance Grid -->
-                <div class="analysis-grid">
-                    <div class="analysis-card performance-card" id="productPerformanceCard">
-                        <div class="card-header">
-                            <h3>Product Performance</h3>
-                            <span class="card-badge">Top 5 by Profit</span>
-                        </div>
-                        <div class="performance-list" id="productPerformanceList">
-                            <!-- Populated dynamically -->
-                        </div>
-                    </div>
-
-                    <div class="analysis-card metrics-card" id="keyMetricsCard">
-                        <div class="card-header">
-                            <h3>Key Metrics</h3>
-                        </div>
-                        <div class="metrics-grid" id="keyMetricsGrid">
-                            <!-- Populated dynamically -->
-                        </div>
-                    </div>
+            <!-- Product Performance -->
+            <section class="card performance-section" id="performanceSection" hidden>
+                <div class="performance-header">
+                    <h2>Product Performance</h2>
+                    <span class="card-badge">Top 5 by Profit</span>
                 </div>
-
-                <!-- Actionable Recommendations -->
-                <div class="analysis-card recommendations-card" id="recommendationsCard">
-                    <div class="card-header">
-                        <h3>💡 Actionable Recommendations</h3>
-                    </div>
-                    <div class="recommendations-list" id="recommendationsList">
-                        <!-- Populated dynamically -->
-                    </div>
+                <div class="performance-list" id="productPerformanceList">
+                    <!-- Populated dynamically -->
                 </div>
             </section>
         </div>
